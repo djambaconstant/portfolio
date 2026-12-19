@@ -1,0 +1,30 @@
+{
+  "slug": "ecobank-performance-boursiere",
+  "title": {
+    "fr": "Performance boursière d'Ecobank",
+    "en": "Ecobank stock market performance"
+  },
+  "summary": {
+    "fr": "Analyse de la performance boursière d'Ecobank : rendements, volatilité et comparaison au marché.",
+    "en": "Analysis of Ecobank's stock market performance: returns, volatility and market comparison."
+  },
+  "published": false,
+  "inProgress": true,
+  "featured": false,
+  "order": 3,
+  "year": "2026",
+  "domain": "bourse",
+  "tools": [],
+  "cover": "",
+  "coverAlt": { "fr": "", "en": "" },
+  "metrics": [],
+  "links": { "repo": "", "demo": "", "report": "", "notebook": "", "embed": "" },
+  "context": {
+    "fr": "Étude de cas en cours de rédaction : le code et les résultats seront publiés prochainement.",
+    "en": "Case study being written: code and results will be published soon."
+  },
+  "data": { "fr": "", "en": "" },
+  "method": { "fr": "", "en": "" },
+  "result": { "fr": "", "en": "" },
+  "improve": { "fr": "", "en": "" }
+}

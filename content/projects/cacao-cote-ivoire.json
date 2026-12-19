@@ -1,0 +1,53 @@
+{
+  "slug": "cacao-cote-ivoire",
+  "title": {
+    "fr": "Cacao en Côte d'Ivoire : climat, prix et surfaces (2000-2024)",
+    "en": "Cocoa in Côte d'Ivoire: climate, prices and land (2000-2024)"
+  },
+  "summary": {
+    "fr": "25 ans de données FAOSTAT, NASA POWER et NOAA pour comprendre ce qui fait varier la production et les exportations de cacao ivoirien.",
+    "en": "25 years of FAOSTAT, NASA POWER and NOAA data to understand what drives Ivorian cocoa production and exports."
+  },
+  "published": true,
+  "inProgress": false,
+  "featured": true,
+  "order": 2,
+  "year": "2026",
+  "domain": "agriculture",
+  "tools": ["python", "pandas", "statistics", "matplotlib", "power-bi", "dax", "jupyter"],
+  "cover": "",
+  "coverAlt": { "fr": "", "en": "" },
+  "metrics": [
+    { "value": "+35 %", "label": { "fr": "production 2000-2024", "en": "production 2000-2024" } },
+    { "value": "−9 %", "label": { "fr": "production quand la saison sèche reçoit < 75 mm", "en": "production when the dry season gets < 75 mm" } },
+    { "value": "×5", "label": { "fr": "prix unitaire à l'export", "en": "export unit price" } },
+    { "value": "25 × 40", "label": { "fr": "années × variables", "en": "years × variables" } }
+  ],
+  "links": {
+    "repo": "https://github.com/djambaconstant/Cacao-cote-ivoire-2000-2024",
+    "demo": "",
+    "report": "",
+    "notebook": "https://nbviewer.org/github/djambaconstant/Cacao-cote-ivoire-2000-2024/blob/main/Analyse_Exploratoire.ipynb",
+    "embed": ""
+  },
+  "context": {
+    "fr": "La Côte d'Ivoire est le premier producteur mondial de cacao. Entre 2000 et 2024, la production a progressé, mais d'où vient cette hausse ? Des surfaces, du rendement, du climat ou des prix ? Et la valeur des exportations suit-elle les volumes ou les prix ?",
+    "en": "Côte d'Ivoire is the world's leading cocoa producer. Between 2000 and 2024 production grew, but where did that growth come from? Land, yield, climate or prices? And does export value follow volumes or prices?"
+  },
+  "data": {
+    "fr": "FAOSTAT : production, surface récoltée, rendement et commerce de fèves de cacao, Côte d'Ivoire, 2000-2024.\nNASA POWER : pluie et température mensuelles 1990-2024 sur 5 zones cacaoyères (Soubré, Daloa, Gagnoa, Divo, Abengourou).\nNOAA CPC : indice El Niño (RONI).\nTableau final : 25 années × 40 variables.",
+    "en": "FAOSTAT: cocoa bean production, harvested area, yield and trade, Côte d'Ivoire, 2000-2024.\nNASA POWER: monthly rainfall and temperature 1990-2024 over 5 cocoa areas (Soubré, Daloa, Gagnoa, Divo, Abengourou).\nNOAA CPC: El Niño index (RONI).\nFinal table: 25 years × 40 variables."
+  },
+  "method": {
+    "fr": "Notebooks Python (pandas, SciPy, statsmodels) : statistiques descriptives par sous-période, décomposition production = surface × rendement, corrélations de Spearman (niveau, variation, hors tendance), tests de Chow et de Mann-Whitney, décomposition de la variance de la valeur exportée, régressions avec erreurs robustes (HAC) et tests de robustesse (retrait d'années extrêmes, variation de seuil, permutation).\n\nTableau de bord en 4 pages, en version web et Power BI (mesures DAX).",
+    "en": "Python notebooks (pandas, SciPy, statsmodels): descriptive statistics by sub-period, production = area × yield decomposition, Spearman correlations (levels, changes, detrended), Chow and Mann-Whitney tests, export value variance decomposition, regressions with robust (HAC) errors and robustness checks (dropping extreme years, threshold changes, permutation test).\n\n4-page dashboard, as a web page and in Power BI (DAX measures)."
+  },
+  "result": {
+    "fr": "La production a augmenté de 35 %, surtout grâce à l'extension des surfaces. Le climat agit par effet de seuil : quand la saison sèche (décembre-février) reçoit moins d'environ 75 mm, la production recule de 9 % en moyenne, contre +5,5 % les autres années. La valeur des exportations est tirée par le prix (×5) et non par le volume (−5 %). Ruptures nettes vers 2010-2012.\n\nDécision permise : surveiller la pluie de la saison sèche comme indicateur avancé de la récolte suivante. Étude exploratoire sur 25 observations : des associations, pas des causes.",
+    "en": "Production rose by 35%, mostly through land expansion. Climate acts through a threshold: when the dry season (December-February) gets less than about 75 mm, production falls 9% on average, versus +5.5% in other years. Export value is driven by price (×5), not volume (−5%). Clear breaks around 2010-2012.\n\nDecision enabled: track dry-season rainfall as a leading indicator of the next harvest. Exploratory study on 25 observations: associations, not causes."
+  },
+  "improve": {
+    "fr": "Travailler sur la campagne cacaoyère (octobre-septembre) plutôt que l'année civile ; ajouter les prix bord champ, le broyage local et les stocks ; utiliser des stations météo au lieu d'une réanalyse ; publier le tableau de bord web en direct.",
+    "en": "Use the cocoa season (October-September) instead of the calendar year; add farm-gate prices, local grinding and stocks; use weather stations instead of reanalysis data; publish the live web dashboard."
+  }
+}

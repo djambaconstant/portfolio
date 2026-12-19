@@ -1,0 +1,31 @@
+{
+  "name": "portfolio-constant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio professionnel de Djamba Constant Foksouna — Data Science, Conseil IA, Web, Automatisation",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "photo": "node scripts/prepare-photo.mjs"
+  },
+  "dependencies": {
+    "@keystatic/core": "^0.5.48",
+    "@keystatic/next": "^5.0.4",
+    "@react-pdf/renderer": "^4.3.0",
+    "next": "15.5.9",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "sharp": "^0.34.3",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2"
+  }
+}

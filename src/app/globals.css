@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Mini-charte : base claire, bleu profond (charte Djamba Group), accent or cacao. Contrastes WCAG AA. */
+:root {
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --text: #0f172a;
+  --muted: #4b5568;
+  --border: #dde2ee;
+  --brand: #2f3bc4;       /* boutons, liens : 7,2:1 sur blanc */
+  --brand-strong: #1b2470;
+  --brand-soft: #e7e9fb;
+  --accent: #9a5b12;      /* or cacao : 5,6:1 sur blanc */
+  --accent-soft: #fbf0df;
+  --ok: #157347;
+}
+.dark {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #19223f;
+  --text: #eef1f8;
+  --muted: #a6afc6;
+  --border: #26304f;
+  --brand: #8e98ff;
+  --brand-strong: #c3c8ff;
+  --brand-soft: #1d2552;
+  --accent: #e7a956;
+  --accent-soft: #2c2214;
+  --ok: #4ade80;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  /* Typographie : Plus Jakarta Sans (titres), Inter (texte), JetBrains Mono (chiffres, badges techniques) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, "SFMono-Regular", Consolas, monospace;
+  /* Inter n'est chargée qu'en 400 et 500 : « semibold » sur le texte courant = Medium 500 */
+  --font-weight-semibold: 500;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-family: var(--font-sans); }
+
+/* Hors @layer : ces règles priment sur les utilitaires Tailwind (font-semibold…) */
+h1 { font-family: var(--font-display); font-weight: 700; }
+h2, h3 { font-family: var(--font-display); font-weight: 600; }
+.font-display { font-family: var(--font-display); font-weight: 700; }
+.num { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+table, .tabular { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+
+.container-page { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .65rem 1.15rem; border-radius: .75rem; font-weight: 500; transition: background-color .15s, color .15s, border-color .15s, transform .15s; }
+.btn-primary { background: var(--brand); color: #fff; }
+.dark .btn-primary { color: #0b1020; }
+.btn-primary:hover { background: var(--brand-strong); }
+.dark .btn-primary:hover { color: #0b1020; }
+.btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .2rem .65rem; font-family: var(--font-mono); font-size: .75rem; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--brand-soft); color: var(--brand-strong); }
+.chip-text { font-family: var(--font-sans); font-size: .8rem; }
+.dark .chip { color: var(--brand-strong); }
+.eyebrow { font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.prose-case p { max-width: 65ch; margin-bottom: .9rem; line-height: 1.75; }
+
+/* Motif discret inspiré des tissages d'Afrique de l'Ouest */
+.pattern { background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 18px 18px; }
+
+.reveal { animation: reveal .6s ease both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  header, footer, .no-print, [data-floating] { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card { border: none; }
+  @page { margin: 14mm; }
+}
