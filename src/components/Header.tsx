@@ -22,8 +22,8 @@ export function Header({ locale }: { locale: Locale }) {
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn btn-primary">{u.skip}</a>
       <div className="container-page flex h-16 items-center justify-between gap-3">
-        <Link href={href(locale, "home")} className="flex items-center gap-2.5 font-semibold" aria-label="Constant Foksouna — accueil">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-sm text-white dark:text-bg">CF</span>
+        <Link href={href(locale, "home")} className="flex items-center gap-2.5 font-semibold">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-sm text-white dark:text-bg">CF</span><span className="sr-only sm:hidden">Constant Foksouna</span>
           <span className="font-display hidden whitespace-nowrap leading-tight sm:block">Constant Foksouna<span className="block font-sans text-xs font-normal text-muted">Data · IA · Web</span></span>
         </Link>
 

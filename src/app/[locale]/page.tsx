@@ -57,7 +57,7 @@ export default async function Home({ params }: P) {
               <Link href={href(locale, "projects")} className="btn btn-ghost" data-umami-event="cta-hero-projects">{u.seeProjects}</Link>
             </div>
           </div>
-          <div className="reveal mx-auto w-52 md:w-full md:max-w-md">
+          <div className="mx-auto w-52 md:w-full md:max-w-md">
             <div className="relative">
               <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-accent-soft" aria-hidden="true" />
               <Image src="/images/constant-foksouna.webp" alt={fr ? "Portrait de Djamba Constant Foksouna en costume" : "Portrait of Djamba Constant Foksouna in a suit"}
