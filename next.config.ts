@@ -9,7 +9,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://api.github.com",
+  "connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev https://api.github.com",
   "frame-src https://challenges.cloudflare.com https://app.powerbi.com https://*.streamlit.app https://cal.com https://calendly.com https://djambaconstant.github.io",
   "media-src 'self' https:",
   "object-src 'none'",
