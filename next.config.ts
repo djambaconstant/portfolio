@@ -31,6 +31,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@react-pdf/renderer"],
+  // pdfkit charge ses polices standard dynamiquement : on force leur inclusion dans la fonction Vercel.
+  outputFileTracingIncludes: { "/api/cv": ["./node_modules/pdfkit/js/standard-fonts/**/*"] },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
   async headers() {
     return [
