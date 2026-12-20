@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "about",
-    title: locale === "fr" ? "À propos de Djamba Constant Foksouna" : "About Djamba Constant Foksouna",
-    description: locale === "fr" ? "Du Tchad à la Côte d'Ivoire, en passant par le Bénin et le Cameroun : l'histoire et les valeurs du fondateur de Djamba Group." : "From Chad to Côte d'Ivoire, via Benin and Cameroon: the story and values of Djamba Group's founder.",
+    title: locale === "fr" ? "À propos : Data Scientist tchadien à Abidjan" : "About: Chadian Data Scientist in Abidjan",
+    description: locale === "fr" ? "Djamba Constant Foksouna, Data Scientist tchadien installé à Abidjan et fondateur de Djamba Group : un parcours entre Tchad, Bénin, Cameroun et Côte d'Ivoire, et ses valeurs." : "Djamba Constant Foksouna, a Chadian Data Scientist based in Abidjan and founder of Djamba Group: a journey through Chad, Benin, Cameroon and Côte d'Ivoire, and his values.",
   });
 }
 
@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: P) {
 
   return (
     <>
-      <PageHeader eyebrow={fr ? "À propos" : "About"} title={fr ? "Tchadien, installé à Abidjan, tourné vers l'Afrique" : "Chadian, based in Abidjan, focused on Africa"} />
+      <PageHeader eyebrow={fr ? "À propos de Djamba Constant Foksouna" : "About Djamba Constant Foksouna"} title={fr ? "Tchadien, installé à Abidjan, tourné vers l'Afrique" : "Chadian, based in Abidjan, focused on Africa"} />
       <div className="container-page mt-12 grid gap-12 md:grid-cols-[1fr_20rem]">
         <div className="grid gap-5 text-lg leading-relaxed">
           {aboutStory.map((p, i) => <p key={i} className={i === aboutStory.length - 1 ? "border-l-4 border-accent pl-4 italic text-muted" : ""}>{p[locale]}</p>)}

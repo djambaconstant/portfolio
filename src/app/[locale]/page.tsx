@@ -14,8 +14,9 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "home",
-    title: locale === "fr" ? "Djamba Constant Foksouna — Data Scientist et consultant IA à Abidjan" : "Djamba Constant Foksouna — Data Scientist and AI consultant in Abidjan",
-    description: profile.promise[locale],
+    absoluteTitle: true,
+    title: locale === "fr" ? "Data Scientist et consultant IA à Abidjan | Constant Foksouna" : "Data Scientist & AI consultant in Abidjan | Constant Foksouna",
+    description: locale === "fr" ? "Data Scientist et consultant IA à Abidjan : tableaux de bord Power BI, analyse de données Python et SQL, intégration de l'IA en entreprise. Côte d'Ivoire et Afrique." : "Data Scientist and AI consultant in Abidjan: Power BI dashboards, Python and SQL data analysis, AI integration for businesses in Côte d'Ivoire and Africa.",
   });
 }
 
@@ -45,6 +46,7 @@ export default async function Home({ params }: P) {
               {profile.availability[locale]}
             </p>
             <h1 className="mt-5 text-[2rem] font-semibold leading-[1.15] tracking-tight md:text-5xl">
+              <span className="eyebrow mb-3 block">{fr ? "Data Scientist et consultant IA à Abidjan" : "Data Scientist & AI consultant in Abidjan"}</span>{" "}
               {fr ? <>Vos données en <span className="text-brand">décisions</span>, l&apos;IA dans votre <span className="text-accent">quotidien</span>.</> : <>Your data into <span className="text-brand">decisions</span>, AI into your <span className="text-accent">daily work</span>.</>}
             </h1>
             <p className="mt-4 text-base text-muted md:text-lg">

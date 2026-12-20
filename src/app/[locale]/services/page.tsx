@@ -6,6 +6,8 @@ import { getProjects } from "@/lib/content";
 import { pillars, services, skillName } from "@/content/profile";
 import { getUi } from "@/content/ui";
 import { Icon } from "@/components/Icon";
+import { Faq } from "@/components/Faq";
+import { servicesFaq } from "@/content/faq";
 import { ContactCta, PageHeader } from "@/components/ui";
 
 type P = { params: Promise<{ locale: Locale }> };
@@ -14,8 +16,8 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "services",
-    title: locale === "fr" ? "Services Djamba Group : dashboards Power BI, conseil IA, web, automatisation à Abidjan" : "Djamba Group services: Power BI dashboards, AI consulting, web, automation in Abidjan",
-    description: locale === "fr" ? "Tableaux de bord Power BI, bases de données, conseil IA, sites Next.js et automatisations n8n pour les PME d'Abidjan et d'Afrique. Livrables et délais clairs." : "Power BI dashboards, databases, AI consulting, Next.js websites and n8n automations for SMEs in Abidjan and Africa. Clear deliverables and timelines.",
+    title: locale === "fr" ? "Power BI, IA et création de site web à Abidjan" : "Power BI, AI and website services in Abidjan",
+    description: locale === "fr" ? "Création de tableaux de bord Power BI, bases de données, conseil IA, sites web et automatisations n8n pour les PME d'Abidjan. Livrables et délais clairs, devis sur demande." : "Power BI dashboard development, databases, AI consulting, websites and n8n automations for SMEs in Abidjan. Clear deliverables and timelines, quote on request.",
   });
 }
 
@@ -35,7 +37,7 @@ export default async function ServicesPage({ params }: P) {
   return (
     <>
       <JsonLd data={offers} />
-      <PageHeader eyebrow="Djamba Group" title={fr ? "Des offres claires, des livrables concrets" : "Clear offers, concrete deliverables"}
+      <PageHeader eyebrow={fr ? "Services data, IA et web — Djamba Group" : "Data, AI and web services — Djamba Group"} title={fr ? "Des offres claires, des livrables concrets" : "Clear offers, concrete deliverables"}
         intro={fr ? "Djamba Group est l'agence data & web que j'ai fondée à Abidjan en 2025. Chaque mission démarre par un échange gratuit pour cadrer votre besoin et vous remettre un devis précis." : "Djamba Group is the data & web agency I founded in Abidjan in 2025. Every engagement starts with a free call to scope your need and send you a precise quote."} />
 
       <section className="container-page mt-12 grid gap-6 md:grid-cols-2">
@@ -84,6 +86,8 @@ export default async function ServicesPage({ params }: P) {
           ))}
         </ol>
       </section>
+
+      <Faq items={servicesFaq} locale={locale} />
 
       <ContactCta locale={locale} title={fr ? "Obtenez un devis adapté à votre projet" : "Get a quote tailored to your project"} text={fr ? "Les tarifs dépendent du périmètre : décrivez votre besoin, je vous réponds sous 24 h ouvrées." : "Pricing depends on scope: describe your need and I'll reply within one business day."} />
     </>

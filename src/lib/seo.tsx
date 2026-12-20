@@ -9,12 +9,14 @@ export function pageMetadata(opts: {
   title: string;
   description: string;
   image?: string;
+  /** Titre complet, sans le suffixe « · Constant Foksouna » ajouté par le gabarit. */
+  absoluteTitle?: boolean;
 }): Metadata {
   const { locale, route, sub, title, description } = opts;
   const url = href(locale, route, sub);
   const image = opts.image ?? `/api/og?locale=${locale}&title=${encodeURIComponent(title)}`;
   return {
-    title,
+    title: opts.absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,

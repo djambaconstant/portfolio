@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "skills",
-    title: locale === "fr" ? "Compétences : Python, SQL, Power BI, Machine Learning, Next.js" : "Skills: Python, SQL, Power BI, Machine Learning, Next.js",
+    title: locale === "fr" ? "Compétences : Python, SQL, Power BI, IA" : "Skills: Python, SQL, Power BI, AI",
     description: locale === "fr" ? "Chaque compétence est reliée aux projets qui la prouvent : Python, SQL, Power BI, statistiques, Machine Learning, React, Next.js, n8n, IA." : "Every skill links to the projects that prove it: Python, SQL, Power BI, statistics, Machine Learning, React, Next.js, n8n, AI.",
   });
 }
@@ -25,7 +25,7 @@ export default async function SkillsPage({ params }: P) {
 
   return (
     <>
-      <PageHeader eyebrow={fr ? "Compétences" : "Skills"} title={fr ? "Des compétences prouvées par des projets" : "Skills backed by projects"}
+      <PageHeader eyebrow={fr ? "Compétences data science et IA" : "Data science and AI skills"} title={fr ? "Des compétences prouvées par des projets" : "Skills backed by projects"}
         intro={fr ? "Cliquez sur une compétence pour voir les projets qui l'utilisent. Les niveaux « notions » sont indiqués honnêtement." : "Click a skill to see the projects that use it. Basic levels are stated honestly."} />
       <div className="container-page mt-12 grid gap-8">
         {skillGroups.map((g) => (

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "journey",
-    title: locale === "fr" ? "Parcours : expérience, formation, certifications" : "Journey: experience, education, certifications",
+    title: locale === "fr" ? "Parcours de Data Scientist et entrepreneur" : "Data Scientist and entrepreneur journey",
     description: locale === "fr" ? "Fondateur de Djamba Group, Licence Data Science à l'Institut CERCO, certifications OpenClassrooms, SQL et Claude (Anthropic)." : "Founder of Djamba Group, Data Science degree at Institut CERCO, OpenClassrooms, SQL and Claude (Anthropic) certifications.",
   });
 }
@@ -48,7 +48,7 @@ export default async function JourneyPage({ params }: P) {
   const fr = locale === "fr";
   return (
     <>
-      <PageHeader eyebrow={fr ? "Parcours" : "Journey"} title={fr ? "Entrepreneur et étudiant en data science" : "Entrepreneur and data science student"}
+      <PageHeader eyebrow={fr ? "Parcours : expérience, formation, certifications" : "Experience, education, certifications"} title={fr ? "Entrepreneur et étudiant en data science" : "Entrepreneur and data science student"}
         intro={fr ? "J'apprends en continu et j'applique aussitôt chez mes clients : chaque certification se retrouve dans un projet." : "I learn continuously and apply it right away with clients: every certification shows up in a project."} />
       <div className="container-page mt-12 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="xp">

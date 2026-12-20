@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "projects",
-    title: locale === "fr" ? "Projets data, BI et web" : "Data, BI and web projects",
-    description: locale === "fr" ? "Études de cas en finance, agriculture et bourse : SQL, Python, Power BI. Données, méthode, résultats chiffrés et code ouvert." : "Case studies in finance, agriculture and stock markets: SQL, Python, Power BI. Data, method, measured results and open code.",
+    title: locale === "fr" ? "Projets data science, Power BI et SQL" : "Data science, Power BI and SQL projects",
+    description: locale === "fr" ? "Études de cas data science en Côte d'Ivoire : base SQL de microfinance, analyse du cacao en Python, tableaux de bord Power BI. Méthode, résultats et code ouvert." : "Data science case studies in Côte d'Ivoire: a microfinance SQL database, a Python cocoa analysis, Power BI dashboards. Method, results and open code.",
   });
 }
 
@@ -36,7 +36,7 @@ export default async function ProjectsPage({ params }: P) {
 
   return (
     <>
-      <PageHeader eyebrow={fr ? "Projets" : "Projects"} title={fr ? "Des analyses qui mènent à des décisions" : "Analyses that lead to decisions"}
+      <PageHeader eyebrow={fr ? "Projets data science et Power BI" : "Data science and Power BI projects"} title={fr ? "Des analyses qui mènent à des décisions" : "Analyses that lead to decisions"}
         intro={fr ? "Filtrez par domaine ou par outil. Chaque étude de cas suit le même gabarit : contexte, données, méthode, résultat, démo, améliorations." : "Filter by domain or tool. Each case study follows the same template: context, data, method, result, demo, improvements."} />
       <section className="container-page mt-10">
         <Suspense fallback={<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{items.map((i) => <div key={i.slug} className="grid">{i.card}</div>)}</div>}>

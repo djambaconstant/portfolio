@@ -11,8 +11,10 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title:
   return (
     <div className="pattern border-b border-line">
       <div className="container-page py-14 md:py-20">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+        <h1 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
+          {eyebrow && <><span className="eyebrow mb-2 block">{eyebrow}</span>{" "}</>}
+          {title}
+        </h1>
         {intro && <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p>}
       </div>
     </div>

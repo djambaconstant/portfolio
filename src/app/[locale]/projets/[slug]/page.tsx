@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: P) {
   const { locale, slug } = await params;
   const p = await getProject(slug);
   if (!p) return {};
-  return pageMetadata({ locale, route: "projects", sub: slug, title: p.title[locale], description: p.summary[locale], image: p.cover || undefined });
+  return pageMetadata({ locale, route: "projects", sub: slug, absoluteTitle: true, title: p.title[locale], description: p.summary[locale], image: p.cover || undefined });
 }
 
 const paragraphs = (s: string) => s.split(/\n{2,}|\n/).filter(Boolean).map((t, i) => <p key={i}>{t}</p>);

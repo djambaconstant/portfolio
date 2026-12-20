@@ -4,6 +4,8 @@ import { pageMetadata } from "@/lib/seo";
 import { aiSteps, aiUseCases, certifications } from "@/content/profile";
 import { getUi } from "@/content/ui";
 import { Icon } from "@/components/Icon";
+import { Faq } from "@/components/Faq";
+import { aiFaq } from "@/content/faq";
 import { BookingButtons, ContactCta, PageHeader, SectionTitle } from "@/components/ui";
 
 type P = { params: Promise<{ locale: Locale }> };
@@ -12,8 +14,8 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "ai",
-    title: locale === "fr" ? "Consultant IA à Abidjan : intégration de l'IA en entreprise" : "AI consultant in Abidjan: bringing AI into your company",
-    description: locale === "fr" ? "Diagnostic IA, choix des outils, intégration et formation des équipes pour les entreprises de Côte d'Ivoire. Un accompagnement concret et sûr." : "AI assessment, tool selection, integration and team training for companies in Côte d'Ivoire. Practical, safe guidance.",
+    title: locale === "fr" ? "Consultant IA à Abidjan : l'IA en entreprise" : "AI consultant in Abidjan: AI for your business",
+    description: locale === "fr" ? "Consultant en intelligence artificielle à Abidjan : diagnostic, choix des outils (ChatGPT, Claude, n8n), intégration et formation de vos équipes. Concret et sécurisé." : "Artificial intelligence consultant in Abidjan: assessment, tool selection (ChatGPT, Claude, n8n), integration and team training. Practical and secure.",
   });
 }
 
@@ -25,7 +27,7 @@ export default async function AiPage({ params }: P) {
 
   return (
     <>
-      <PageHeader eyebrow={fr ? "Conseil IA" : "AI consulting"} title={fr ? "Intégrer l'IA dans votre entreprise, concrètement et sans risque" : "Bring AI into your company, practically and safely"}
+      <PageHeader eyebrow={fr ? "Consultant IA à Abidjan" : "AI consultant in Abidjan"} title={fr ? "Intégrer l'IA dans votre entreprise, concrètement et sans risque" : "Bring AI into your company, practically and safely"}
         intro={fr ? "Pour les directions, DSI et PME qui veulent gagner du temps avec l'IA sans exposer leurs données. J'accompagne de l'idée à l'usage quotidien par vos équipes." : "For leadership teams, IT departments and SMEs who want to save time with AI without exposing their data. I guide you from idea to everyday use by your teams."} />
 
       <section className="container-page mt-12">
@@ -85,6 +87,8 @@ export default async function AiPage({ params }: P) {
           <Link href={href(locale, "journey")} className="mt-4 inline-block text-sm font-semibold text-brand hover:underline">{fr ? "Voir toutes les certifications →" : "See all certifications →"}</Link>
         </div>
       </section>
+
+      <Faq items={aiFaq} locale={locale} />
 
       <ContactCta locale={locale} title={fr ? "Prêt à faire travailler l'IA pour vos équipes ?" : "Ready to put AI to work for your teams?"} text={u.footerTagline} />
     </>

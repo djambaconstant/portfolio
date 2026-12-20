@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "contact",
-    title: locale === "fr" ? "Contact : recrutement, projet, conseil IA, partenariat" : "Contact: recruitment, project, AI consulting, partnership",
-    description: locale === "fr" ? "Écrivez à Djamba Constant Foksouna via le formulaire, WhatsApp ou réservez un appel. Réponse sous 24 h ouvrées." : "Contact Djamba Constant Foksouna through the form, WhatsApp or book a call. Reply within one business day.",
+    title: locale === "fr" ? "Contact : Data Scientist et consultant IA" : "Contact a Data Scientist & AI consultant",
+    description: locale === "fr" ? "Contactez Djamba Constant Foksouna, Data Scientist et consultant IA à Abidjan : formulaire, WhatsApp ou appel. Recrutement, projet data, conseil IA. Réponse sous 24 h." : "Contact Djamba Constant Foksouna, Data Scientist and AI consultant in Abidjan: form, WhatsApp or call. Hiring, data projects, AI consulting. Reply within 24 h.",
   });
 }
 
@@ -25,7 +25,7 @@ export default async function ContactPage({ params }: P) {
   const fr = locale === "fr";
   return (
     <>
-      <PageHeader eyebrow="Contact" title={fr ? "Parlons de votre besoin" : "Let's talk about your needs"}
+      <PageHeader eyebrow={fr ? "Contacter un Data Scientist à Abidjan" : "Contact a Data Scientist in Abidjan"} title={fr ? "Parlons de votre besoin" : "Let's talk about your needs"}
         intro={fr ? "Choisissez votre motif : le formulaire s'adapte. Réponse sous 24 h ouvrées." : "Pick your reason: the form adapts. Reply within one business day."} />
       <div className="container-page mt-10 grid gap-8 lg:grid-cols-[1fr_20rem]">
         <Suspense fallback={null}><ContactForm locale={locale} /></Suspense>

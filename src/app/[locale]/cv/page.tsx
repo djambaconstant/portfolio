@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
     locale, route: "cv",
-    title: locale === "fr" ? "CV de Djamba Constant Foksouna — Data Scientist, consultant IA" : "Resume of Djamba Constant Foksouna — Data Scientist, AI consultant",
+    title: locale === "fr" ? "CV Data Scientist et consultant IA (PDF)" : "Resume: Data Scientist & AI consultant (PDF)",
     description: locale === "fr" ? "CV web imprimable et PDF en français et en anglais : expérience, projets, compétences, formation, certifications." : "Printable web resume and PDF in English and French: experience, projects, skills, education, certifications.",
   });
 }
@@ -31,7 +31,7 @@ export default async function CvPage({ params }: P) {
       </div>
       <article className="card p-6 md:p-10">
         <header className="flex flex-col gap-5 border-b-2 border-brand pb-6 sm:flex-row sm:items-center">
-          <Image src="/images/constant-foksouna.webp" alt="" width={110} height={138} quality={85} className="rounded-xl border border-line" />
+          <Image src="/images/constant-foksouna.webp" alt={cv.name} width={110} height={138} quality={85} className="rounded-xl border border-line" />
           <div>
             <h1 className="text-3xl font-semibold">{cv.name}</h1>
             <p className="mt-1 text-lg text-brand">{cv.title}</p>
