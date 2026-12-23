@@ -2,12 +2,11 @@
   "name": "portfolio-constant",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio professionnel de Djamba Constant Foksouna — Data Science, Conseil IA, Web, Automatisation",
+  "description": "Portfolio professionnel de Djamba Constant Foksouna : Data Science, Conseil IA, Web, Automatisation",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "photo": "node scripts/prepare-photo.mjs"
   },
   "dependencies": {

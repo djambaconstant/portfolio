@@ -31,7 +31,6 @@ function CvDoc({ cv, photo }: { cv: Cv; photo: Buffer }) {
     <Document title={`CV ${cv.name}`} author={cv.name} subject={cv.title}>
       <Page size="A4" style={s.page}>
         <View style={s.head}>
-          {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <Image src={{ data: photo, format: "jpg" }} style={s.photo} />
           <View style={{ flex: 1 }}>
             <Text style={s.name}>{cv.name}</Text>

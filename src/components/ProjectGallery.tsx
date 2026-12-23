@@ -47,7 +47,7 @@ export function ProjectGallery({ items, domains, tools, labels }: { items: Item[
         </div>
       </div>
       {shown.length ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{shown.map((i) => <div key={i.slug} className="grid">{i.card}</div>)}</div>
+        <div className="grid gap-5 md:grid-cols-2">{shown.map((i) => <div key={i.slug} className="grid">{i.card}</div>)}</div>
       ) : (
         <p className="card p-8 text-center text-muted">{labels.empty}</p>
       )}
