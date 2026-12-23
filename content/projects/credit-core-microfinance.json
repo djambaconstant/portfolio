@@ -15,7 +15,7 @@
   "year": "2026",
   "domain": "finance",
   "tools": ["sql", "sqlite", "python", "power-bi"],
-  "cover": "",
+  "cover": "/images/projects/credit-core-microfinance/cover.jpg",
   "coverAlt": {
     "fr": "Tableau de bord Power BI Credit Core : encours, PAR 30 et taux de remboursement",
     "en": "Credit Core Power BI dashboard: outstanding loans, PAR 30 and repayment rate"
@@ -46,8 +46,8 @@
     "en": "SQLite database with 10 tables (branch, officer, client, credit product, loan, schedule, repayment, account, transaction, audit log), foreign keys, CHECK constraints and indexes.\n\nTriggers: automatic repayment schedule, one open loan per client, product limits, overpayment rejection, automatic 'paid off' status, audit log.\n\nAnalytical views: outstanding balance, PAR 30/90, officer performance, client risk score from 0 to 100. 13 business questions in SQL (including window functions). Power BI dashboard."
   },
   "result": {
-    "fr": "Sur la simulation : encours d'environ 146 M FCFA, PAR 30 d'environ 11,9 % et taux de remboursement d'environ 98,4 %.\n\nDécision permise : la vue « clients à surveiller » classe les 20 dossiers les plus risqués, pour que les agents relancent en priorité ceux qui comptent, avant que le retard ne dépasse 30 jours.",
-    "en": "On the simulation: about 146M FCFA outstanding, PAR 30 around 11.9% and repayment rate around 98.4%.\n\nDecision enabled: the 'clients to watch' view ranks the 20 riskiest files so loan officers follow up on the ones that matter first, before arrears exceed 30 days."
+    "fr": "Sur la simulation : encours d'environ 146 M FCFA, PAR 30 d'environ 11,9 % et taux de remboursement d'environ 98,4 %. Ces deux taux dépendent de la date de calcul : le tableau de bord en image affiche 12,08 % et 98,23 %.\n\nDécision permise : la vue « clients à surveiller » classe les 20 dossiers les plus risqués, pour que les agents relancent en priorité ceux qui comptent, avant que le retard ne dépasse 30 jours.",
+    "en": "On the simulation: about 146M FCFA outstanding, PAR 30 around 11.9% and repayment rate around 98.4%. Both rates depend on the calculation date: the dashboard pictured shows 12.08% and 98.23%.\n\nDecision enabled: the 'clients to watch' view ranks the 20 riskiest files so loan officers follow up on the ones that matter first, before arrears exceed 30 days."
   },
   "improve": {
     "fr": "Migrer vers PostgreSQL / Supabase pour bénéficier des procédures stockées ; remplacer le score à formule simple par un modèle de scoring supervisé ; calculer le PAR sur le capital restant dû exact ; ajouter une application web de suivi des prêts.",

@@ -15,8 +15,8 @@
   "year": "2026",
   "domain": "agriculture",
   "tools": ["python", "pandas", "statistics", "matplotlib", "power-bi", "dax", "jupyter"],
-  "cover": "",
-  "coverAlt": { "fr": "", "en": "" },
+  "cover": "/images/projects/cacao-cote-ivoire/cover.png",
+  "coverAlt": { "fr": "Tableau de bord web du cacao ivoirien : production, exportations et prix à l'export de 2000 à 2024", "en": "Ivorian cocoa web dashboard (in French): production, exports and export price from 2000 to 2024" },
   "metrics": [
     { "value": "+35 %", "label": { "fr": "de production de cacao en Côte d'Ivoire entre 2000 et 2024 (FAOSTAT)", "en": "cocoa production in Côte d'Ivoire, 2000 to 2024 (FAOSTAT)" } },
     { "value": "−9 %", "label": { "fr": "production quand la saison sèche reçoit < 75 mm", "en": "production when the dry season gets < 75 mm" } },

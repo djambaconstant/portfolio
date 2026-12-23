@@ -37,7 +37,7 @@ export function ProjectCard({ p, locale }: { p: Project; locale: Locale }) {
     <article className={`card group relative flex flex-col overflow-hidden transition ${p.inProgress ? "" : "hover:border-ochre"}`}>
       <div className="relative aspect-[16/9] overflow-hidden bg-surface-2">
         {p.cover ? (
-          <Image src={p.cover} alt={p.coverAlt[locale]} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
+          <Image src={p.cover} alt={p.coverAlt[locale]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
         ) : (
           <ProjectPlaceholder p={p} locale={locale} />
         )}
