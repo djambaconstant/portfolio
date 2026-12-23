@@ -43,7 +43,7 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="flex items-center gap-1">
           <LangSwitch locale={locale} label={u.switchLang} />
           <ThemeToggle label={u.theme} />
-          <Link href={href(locale, "contact")} className="btn btn-primary ml-1 hidden sm:inline-flex" data-umami-event="cta-header-contact">{u.contactMe}</Link>
+          <Link href={href(locale, "contact")} className="btn btn-primary ml-1 max-[399px]:!hidden" data-umami-event="cta-header-contact">{u.contactMe}</Link>
           <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl xl:hidden" aria-expanded={open} aria-controls="mobile-nav"
             aria-label={open ? u.close : u.menu} onClick={() => setOpen((v) => !v)}>
             <Icon name={open ? "close" : "menu"} />

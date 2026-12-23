@@ -25,7 +25,7 @@ export default async function Home({ params }: P) {
   const u = getUi(locale);
   const fr = locale === "fr";
   const projects = await getProjects();
-  const featured = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 3);
+  const featured = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 2);
   const testimonials = await getTestimonials();
 
   const stats = [
@@ -38,7 +38,7 @@ export default async function Home({ params }: P) {
   return (
     <>
       {/* F01 — Accueil */}
-      <section className="pattern border-b border-line">
+      <section className="pattern overflow-x-clip border-b border-line">
         <div className="container-page grid items-center gap-8 py-8 md:grid-cols-[1.25fr_1fr] md:py-20">
           <div className="reveal">
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold">
@@ -103,7 +103,7 @@ export default async function Home({ params }: P) {
           <SectionTitle eyebrow={fr ? "Études de cas" : "Case studies"} title={fr ? "Projets phares" : "Featured projects"} intro={fr ? "Chaque projet : la question métier, les données, la méthode, le résultat chiffré et le code." : "Each project: the business question, data, method, measured result and code."} />
           <Link href={href(locale, "projects")} className="btn btn-ghost mb-8">{u.allProjects} <Icon name="arrow" /></Link>
         </div>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {featured.map((p) => <ProjectCard key={p.slug} p={p} locale={locale} />)}
         </div>
       </section>

@@ -27,7 +27,7 @@ export default async function LegalPage({ params }: P) {
           <>
             <h2 className={h2 + " text-ink"}>Éditeur du site</h2>
             <p className="mt-3"><strong>{siteConfig.name}</strong>, fondateur de Djamba Group, {siteConfig.city}, {siteConfig.country}. Contact : formulaire de la page Contact ou WhatsApp {siteConfig.whatsappDisplay}.</p>
-            <div className="mt-3"><EmailLink label="Afficher l'e-mail" /></div>
+            <div className="mt-3"><EmailLink /></div>
             <h2 className={h2 + " text-ink"}>Hébergement</h2>
             <p className="mt-3">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.</p>
             <h2 className={h2 + " text-ink"}>Propriété intellectuelle</h2>
@@ -50,7 +50,7 @@ export default async function LegalPage({ params }: P) {
           <>
             <h2 className={h2 + " text-ink"}>Publisher</h2>
             <p className="mt-3"><strong>{siteConfig.name}</strong>, founder of Djamba Group, {siteConfig.city}, {siteConfig.country}. Contact: the form on the Contact page or WhatsApp {siteConfig.whatsappDisplay}.</p>
-            <div className="mt-3"><EmailLink label="Show email" /></div>
+            <div className="mt-3"><EmailLink /></div>
             <h2 className={h2 + " text-ink"}>Hosting</h2>
             <p className="mt-3">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com.</p>
             <h2 className={h2 + " text-ink"}>Intellectual property</h2>
