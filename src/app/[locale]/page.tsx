@@ -10,6 +10,8 @@ import { ContactCta, ProjectCard, SectionTitle } from "@/components/ui";
 
 type P = { params: Promise<{ locale: Locale }> };
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: P) {
   const { locale } = await params;
   return pageMetadata({
