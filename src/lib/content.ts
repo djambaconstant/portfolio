@@ -20,7 +20,7 @@ export async function getProject(slug: string): Promise<Project | null> {
   return p && p.published ? { ...p, slug } : null;
 }
 
-/** Seuls les témoignages avec accord écrit sont publiés (F12). */
+/** Seuls les témoignages avec accord écrit sont publiés. */
 export async function getTestimonials(): Promise<Testimonial[]> {
   const all = await reader.collections.testimonials.all();
   return all.filter((t) => t.entry.consent).map((t) => ({ ...t.entry, id: t.slug }));

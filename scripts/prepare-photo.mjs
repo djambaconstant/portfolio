@@ -25,4 +25,3 @@ const crop = sharp(merged).extract({ left: Math.round((W - cw) / 2), top: Math.r
 
 await crop.clone().resize(1000, 1250, { fit: "cover", position: "top" }).webp({ quality: 82 }).toFile("public/images/constant-foksouna.webp");
 await crop.clone().resize(240, 300, { fit: "cover", position: "top" }).jpeg({ quality: 85 }).toFile("public/images/constant-foksouna-cv.jpg");
-console.log(`OK : ${W}x${H} -> recadrage ${cw}x${ch} -> 1000x1250`);

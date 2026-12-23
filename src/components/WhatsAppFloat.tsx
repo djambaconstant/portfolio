@@ -1,7 +1,6 @@
 import { whatsappLink } from "@root/site.config";
 import { WhatsAppIcon } from "./Icon";
 
-/** F03 : wa.me ouvre l'application sur mobile et WhatsApp Web sur ordinateur. */
 export function WhatsAppFloat({ label, message }: { label: string; message: string }) {
   return (
     <a data-floating href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}

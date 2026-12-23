@@ -1,8 +1,5 @@
 const paths: Record<string, string> = {
-  chart: "M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-6",
-  spark: "M12 3l1.8 4.6L18.5 9l-4.7 1.5L12 15l-1.8-4.5L5.5 9l4.7-1.4L12 3zm6 12l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z",
   code: "M8 8l-4 4 4 4m8-8l4 4-4 4M14 5l-4 14",
-  bolt: "M13 3L5 14h6l-1 7 8-11h-6l1-7z",
   arrow: "M5 12h14m-5-5l5 5-5 5",
   download: "M12 4v11m0 0l-4-4m4 4l4-4M5 19h14",
   calendar: "M7 3v3m10-3v3M4 9h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z",
@@ -15,7 +12,6 @@ const paths: Record<string, string> = {
   close: "M6 6l12 12M18 6L6 18",
   external: "M14 4h6v6m0-6l-9 9M10 6H5a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-5",
   check: "M5 12l5 5L20 7",
-  globe: "M12 3a9 9 0 100 18 9 9 0 000-18zm-9 9h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z",
   print: "M7 9V3h10v6M7 17H5a1 1 0 01-1-1v-5a2 2 0 012-2h12a2 2 0 012 2v5a1 1 0 01-1 1h-2M7 14h10v7H7z",
 };
 

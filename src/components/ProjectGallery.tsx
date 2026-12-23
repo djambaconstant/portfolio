@@ -6,7 +6,6 @@ type Opt = { value: string; label: string };
 type Item = { slug: string; domain: string; tools: string[]; card: ReactNode };
 type Labels = { domain: string; tool: string; all: string; reset: string; results: string[]; empty: string };
 
-/** F07 : filtres combinables (domaine + outil), état dans l'URL donc partageable. Cartes rendues côté serveur. */
 export function ProjectGallery({ items, domains, tools, labels }: { items: Item[]; domains: Opt[]; tools: Opt[]; labels: Labels }) {
   const router = useRouter();
   const pathname = usePathname();

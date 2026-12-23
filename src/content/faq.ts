@@ -3,7 +3,6 @@ import type { Locale } from "@/lib/i18n";
 type L = Record<Locale, string>;
 export type FaqItem = { q: L; a: L };
 
-/** Questions fréquentes : contenu utile pour les visiteurs et pour Google (FAQPage). Aucun prix affiché. */
 export const aiFaq: FaqItem[] = [
   {
     q: { fr: "Que fait un consultant IA pour une entreprise à Abidjan ?", en: "What does an AI consultant do for a company in Abidjan?" },

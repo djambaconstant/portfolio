@@ -9,3 +9,12 @@ next-env.d.ts
 .vercel
 .claude/
 CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.windsurfrules
+.clinerules
+.aider*
+.github/copilot-instructions.md

@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-/** Image de partage (LinkedIn, WhatsApp, X) générée pour chaque page. */
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const title = (searchParams.get("title") ?? "Djamba Constant Foksouna").slice(0, 110);

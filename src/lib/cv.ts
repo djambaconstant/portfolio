@@ -4,7 +4,7 @@ import { certifications, education, experience, languages, profile, skillGroups,
 import { getProjects } from "./content";
 import { metricValue, type Locale } from "./i18n";
 
-/** F05 : le CV web et le CV PDF sont construits à partir de cette fonction, donc toujours à jour. */
+/** Le CV web et le CV PDF sont construits à partir de cette fonction, donc toujours à jour. */
 export async function buildCv(locale: Locale) {
   const fr = locale === "fr";
   const projects = (await getProjects()).filter((p) => !p.inProgress);
@@ -16,7 +16,7 @@ export async function buildCv(locale: Locale) {
     contact: [
       profile.location[locale],
       siteConfig.whatsappDisplay,
-      `${siteConfig.emailUser}@${siteConfig.emailDomain}`,
+      siteConfig.email,
       siteConfig.linkedin.replace("https://www.", ""),
       siteConfig.github.replace("https://", ""),
       siteConfig.url.replace(/^https?:\/\//, ""),

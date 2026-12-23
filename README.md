@@ -1,6 +1,6 @@
-Site en ligne : https://djambaconstant.djambagroup.com
-
 # Portfolio de Djamba Constant Foksouna
+
+Site en ligne : https://djambaconstant.djambagroup.com
 
 Site professionnel bilingue (FR / EN) de Djamba Constant Foksouna : Data Scientist, consultant IA et fondateur de Djamba Group (Abidjan).
 
@@ -27,16 +27,16 @@ Ouvrir http://localhost:3000 (redirige vers `/fr` ou `/en` selon le navigateur).
 | **Projets et témoignages** | **Admin : http://localhost:3000/keystatic** |
 | Couleurs et typographie | `src/app/globals.css` |
 
-### Ajouter un projet en moins de 10 minutes (F15)
+### Ajouter un projet en moins de 10 minutes
 
 1. `npm run dev`, puis ouvrir `/keystatic` → **Projets** → **Ajouter**.
 2. Remplir le titre, le résumé, le domaine, les outils, les chiffres clés et les 5 rubriques de l'étude de cas (FR et EN).
 3. Déposer une capture réelle comme image de couverture.
 4. Enregistrer : un fichier `content/projects/<nom>.json` est créé. `git commit` + `git push` → Vercel publie.
 
-Les compétences cochées dans « Outils » relient automatiquement le projet à la page Compétences (F09), aux filtres de la galerie (F07) et au CV PDF (F05).
+Les compétences cochées dans « Outils » relient automatiquement le projet à la page Compétences, aux filtres de la galerie et au CV PDF.
 
-### Ajouter un témoignage (F12)
+### Ajouter un témoignage
 
 `/keystatic` → **Témoignages**. Le témoignage n'apparaît sur le site **que si la case « Accord écrit obtenu » est cochée**.
 
@@ -76,4 +76,4 @@ CV PDF : `/api/cv?lang=fr` et `/api/cv?lang=en` (générés à la volée à part
 - [ ] Étude de cas Ecobank (actuellement « en préparation »)
 - [ ] Liens Cal.com, clés Resend / Turnstile / Supabase / Umami
 - [ ] Nom de domaine et `NEXT_PUBLIC_SITE_URL`
-- [ ] Tester les 4 parcours du cahier des charges et Lighthouse mobile ≥ 90
+- [ ] Tester les parcours recruteur, client, IA et partenaire, puis Lighthouse mobile ≥ 90

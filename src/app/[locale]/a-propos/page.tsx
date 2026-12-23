@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: P) {
 export default async function AboutPage({ params }: P) {
   const { locale } = await params;
   const fr = locale === "fr";
-  const video = process.env.NEXT_PUBLIC_PITCH_VIDEO; // URL d'une vidéo MP4 de 60 s
-  const captions = process.env.NEXT_PUBLIC_PITCH_CAPTIONS_FR; // fichier .vtt
+  const video = process.env.NEXT_PUBLIC_PITCH_VIDEO;
+  const captions = process.env.NEXT_PUBLIC_PITCH_CAPTIONS_FR;
   const captionsEn = process.env.NEXT_PUBLIC_PITCH_CAPTIONS_EN;
 
   return (

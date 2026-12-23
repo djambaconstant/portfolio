@@ -13,6 +13,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   const pages = (Object.keys(routes) as RouteKey[]).map((k) => entry(k, undefined, k === "home" ? 1 : 0.8));
   const projects = (await getProjects()).map((p) => entry("projects", p.slug, 0.9));
-  // une entrée par langue
   return [...pages, ...projects].flatMap((e) => [e, { ...e, url: e.alternates!.languages!.en as string }]);
 }

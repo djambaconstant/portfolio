@@ -1,5 +1,5 @@
 /**
- * Données de profil : une seule source pour le site, le CV web et le CV PDF (F05).
+ * Source unique pour le site, le CV web et le CV PDF.
  * Les projets et témoignages sont gérés dans l'admin Keystatic (/keystatic).
  */
 import type { L } from "@/lib/i18n";
@@ -66,7 +66,6 @@ export const pillars = [
   },
 ] as const;
 
-/* ---------- Compétences (F09 : chaque compétence renvoie aux projets qui la prouvent) ---------- */
 export type Skill = { id: string; name: string | L; level?: L };
 export type SkillGroup = { name: L; skills: Skill[] };
 
@@ -155,7 +154,6 @@ export const interests: L[] = [
   { fr: "Lecture", en: "Reading" },
 ];
 
-/* ---------- Parcours (F10) ---------- */
 export type TimelineItem = {
   kind: "experience" | "education" | "certification";
   period: L;
@@ -220,7 +218,6 @@ export const certifications: TimelineItem[] = [
   { kind: "certification", period: { fr: "Oct. 2025", en: "Oct 2025" }, title: { fr: "Learn Python for Data Science", en: "Learn Python for Data Science" }, org: "OpenClassrooms", verifyUrl: "" },
 ];
 
-/* ---------- Services Djamba Group (F11) ---------- */
 export type Service = {
   id: string;
   name: L;
@@ -280,7 +277,6 @@ export const services: Service[] = [
   },
 ];
 
-/* ---------- Conseil IA ---------- */
 export const aiSteps: { name: L; text: L }[] = [
   { name: { fr: "Diagnostic", en: "Assessment" }, text: { fr: "Entretiens avec la direction et les équipes : tâches chronophages, données disponibles, risques.", en: "Interviews with leadership and teams: time-consuming tasks, available data, risks." } },
   { name: { fr: "Choix des outils", en: "Tool selection" }, text: { fr: "Sélection d'outils adaptés à votre budget et règles d'usage claires (données sensibles, validation humaine).", en: "Tools that fit your budget, with clear usage rules (sensitive data, human review)." } },
@@ -296,7 +292,6 @@ export const aiUseCases: { name: L; text: L }[] = [
   { name: { fr: "Automatisation des processus", en: "Process automation" }, text: { fr: "Workflows n8n qui combinent IA et vos outils existants.", en: "n8n workflows combining AI with your existing tools." } },
 ];
 
-/* ---------- À propos ---------- */
 export const aboutStory: L[] = [
   {
     fr: "Je suis né à N'Djamena, au Tchad. Mon parcours scolaire m'a mené au Bénin, puis au Cameroun, où j'ai passé cinq ans à Dschang. Je suis revenu au Tchad pour le baccalauréat et je vis aujourd'hui en Côte d'Ivoire.",

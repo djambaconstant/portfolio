@@ -48,7 +48,7 @@ async function saveToSupabase(d: ContactInput) {
 
 async function sendEmail(to: string, subject: string, html: string, replyTo?: string) {
   const key = process.env.RESEND_API_KEY;
-  if (!key) { console.info(`[contact] e-mail non envoyé (RESEND_API_KEY absent) → ${to} : ${subject}`); return; }
+  if (!key) return;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -87,16 +87,13 @@ export async function POST(req: Request) {
 
   await Promise.allSettled([
     saveToSupabase(d),
-    // Notification immédiate à Constant
-    sendEmail(process.env.CONTACT_TO ?? `${siteConfig.emailUser}@${siteConfig.emailDomain}`, `[Portfolio] ${label.fr} : ${d.name}`,
+    sendEmail(process.env.CONTACT_TO ?? siteConfig.email, `[Portfolio] ${label.fr} : ${d.name}`,
       `<table>${table}</table><p style="white-space:pre-wrap;margin-top:16px">${esc(d.message)}</p>`, d.email),
-    // Accusé de réception automatique
     sendEmail(d.email,
       d.locale === "fr" ? "Votre message a bien été reçu | Constant Foksouna" : "Your message was received | Constant Foksouna",
       d.locale === "fr"
         ? `<p>Bonjour ${esc(d.name)},</p><p>Merci pour votre message (${label.fr}). Je vous réponds sous 24 h ouvrées.</p><p>Pour un échange rapide : WhatsApp ${siteConfig.whatsappDisplay}.</p><p>Constant Foksouna<br/>Data Scientist · Consultant IA · Fondateur de Djamba Group</p><p style="color:#777;font-size:12px">Vos données servent uniquement à répondre à votre demande et sont conservées 24 mois au maximum. Pour les faire supprimer, répondez simplement à cet e-mail.</p>`
         : `<p>Hello ${esc(d.name)},</p><p>Thank you for your message (${label.en}). I will reply within one business day.</p><p>For a quick chat: WhatsApp ${siteConfig.whatsappDisplay}.</p><p>Constant Foksouna<br/>Data Scientist · AI Consultant · Founder of Djamba Group</p><p style="color:#777;font-size:12px">Your data is used only to answer your request and kept for 24 months at most. To have it deleted, simply reply to this email.</p>`),
-    // Automatisation n8n optionnelle (CRM, relance J+3…)
     process.env.N8N_WEBHOOK_URL
       ? fetch(process.env.N8N_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, turnstileToken: undefined }) })
       : Promise.resolve(),

@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 import { reasons } from "./reasons";
-export { reasons, type Reason } from "./reasons";
 
 const s = (max: number) => z.string().trim().max(max).optional().default("");
 
@@ -12,14 +11,13 @@ export const contactSchema = z.object({
   email: z.string().trim().email().max(200),
   phone: s(40),
   organization: s(160),
-  // champs spécifiques au motif
-  role: s(160),        // recrutement : poste
-  contract: s(40),     // recrutement : CDI / CDD / mission / collaboration
-  service: s(60),      // client : offre souhaitée
-  deadline: s(80),     // client : échéance
-  companySize: s(40),  // IA : taille
-  goal: s(300),        // IA : objectif
-  collabType: s(120),  // partenariat
+  role: s(160),
+  contract: s(40),
+  service: s(60),
+  deadline: s(80),
+  companySize: s(40),
+  goal: s(300),
+  collabType: s(120),
   message: z.string().trim().min(10).max(4000),
   consent: z.literal(true),
   website: z.string().max(0).optional().default(""), // honeypot : doit rester vide

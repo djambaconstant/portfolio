@@ -33,11 +33,9 @@ const fr = {
   openRepo: "Code sur GitHub", openDemo: "Voir la démo", openReport: "Lire le rapport", openNotebook: "Ouvrir le notebook",
   skillsUsed: "Compétences mobilisées",
   provenBy: "Projets liés",
-  noProjectYet: "Projet à venir",
   verify: "Vérifier",
   credential: "Identifiant",
   print: "Imprimer",
-  available: "Disponible",
 };
 
 const en: typeof fr = {
@@ -73,11 +71,9 @@ const en: typeof fr = {
   openRepo: "Code on GitHub", openDemo: "View demo", openReport: "Read the report", openNotebook: "Open notebook",
   skillsUsed: "Skills used",
   provenBy: "Related projects",
-  noProjectYet: "Project coming",
   verify: "Verify",
   credential: "Credential ID",
   print: "Print",
-  available: "Available",
 };
 
 export const ui = { fr, en };

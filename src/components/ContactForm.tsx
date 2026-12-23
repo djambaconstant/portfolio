@@ -113,7 +113,6 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <label className={lbl}>{t.phone}<input name="phone" type="tel" maxLength={40} autoComplete="tel" className={field} /></label>
       </div>
 
-      {/* Champs propres au motif */}
       {reason === "recrutement" && (
         <div className="grid gap-5 md:grid-cols-2">
           <label className={lbl}>{t.role}<input name="role" maxLength={160} className={field} /></label>

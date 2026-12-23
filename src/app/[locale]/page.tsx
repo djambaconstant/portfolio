@@ -61,7 +61,6 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
-      {/* Chiffres clés */}
       <section className="container-page mt-14" aria-label={fr ? "Chiffres clés" : "Key figures"}>
         <ul className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
           {stats.map((s) => (
@@ -73,7 +72,6 @@ export default async function Home({ params }: P) {
         </ul>
       </section>
 
-      {/* Piliers */}
       <section className="container-page mt-24">
         <SectionTitle eyebrow={fr ? "Ce que je fais" : "What I do"} title={fr ? "Data, IA, web et automatisation" : "Data, AI, web and automation"} />
         <ul className="border-b border-line">
@@ -90,7 +88,6 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
-      {/* Projets phares */}
       <section className="container-page mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle eyebrow={fr ? "Études de cas" : "Case studies"} title={fr ? "Projets phares" : "Featured projects"} intro={fr ? "Chaque projet : la question métier, les données, la méthode, le résultat chiffré et le code." : "Each project: the business question, data, method, measured result and code."} />
