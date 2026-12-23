@@ -34,7 +34,6 @@ export const profile = {
 export const pillars = [
   {
     id: "data",
-    icon: "chart",
     name: { fr: "Data & BI", en: "Data & BI" },
     text: {
       fr: "Bases SQL, nettoyage, analyses statistiques et tableaux de bord Power BI pour piloter l'activité.",
@@ -43,7 +42,6 @@ export const pillars = [
   },
   {
     id: "ai",
-    icon: "spark",
     name: { fr: "Conseil IA", en: "AI consulting" },
     text: {
       fr: "Diagnostic, choix des outils, intégration et formation des équipes à un usage sûr de l'IA.",
@@ -52,7 +50,6 @@ export const pillars = [
   },
   {
     id: "web",
-    icon: "code",
     name: { fr: "Développement web", en: "Web development" },
     text: {
       fr: "Sites et applications React, Next.js et Supabase, rapides et faciles à maintenir.",
@@ -61,7 +58,6 @@ export const pillars = [
   },
   {
     id: "automation",
-    icon: "bolt",
     name: { fr: "Automatisation", en: "Automation" },
     text: {
       fr: "Workflows n8n qui suppriment les tâches répétitives : relances, rapports, synchronisations.",

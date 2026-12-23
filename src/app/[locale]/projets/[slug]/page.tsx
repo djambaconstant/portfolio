@@ -84,7 +84,7 @@ export default async function CaseStudy({ params }: P) {
   return (
     <article>
       <JsonLd data={jsonLd} />
-      <header className="pattern border-b border-line">
+      <header className="border-b border-line">
         <div className="container-page py-12 md:py-16">
           <nav aria-label={fr ? "Fil d'Ariane" : "Breadcrumb"} className="text-sm text-muted">
             <Link href={href(locale, "projects")} className="hover:text-brand">{u.nav.projects}</Link> <span aria-hidden="true">/</span> {domains[p.domain][locale]}
@@ -118,7 +118,7 @@ export default async function CaseStudy({ params }: P) {
           <ol className="grid gap-10">
             {sections.map((s) => (
               <li key={s.n} className="grid gap-3 md:grid-cols-[3rem_1fr]">
-                <span className="num grid h-10 w-10 place-items-center rounded-full bg-accent-soft text-accent" aria-hidden="true">{s.n}</span>
+                <span className="font-display text-2xl leading-none text-accent" aria-hidden="true">{s.n}</span>
                 <section aria-labelledby={`s${s.n}`}>
                   <h2 id={`s${s.n}`} className="text-xl font-semibold">{s.title}</h2>
                   <div className="prose-case mt-3 text-muted">{s.body}</div>

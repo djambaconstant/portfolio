@@ -33,7 +33,7 @@ function Timeline({ items, locale }: { items: TimelineItem[]; locale: Locale }) 
           )}
           {(it.verifyUrl || it.credentialId) && (
             <p className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-              {it.verifyUrl && <a href={it.verifyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"><Icon name="external" className="h-4 w-4" />{u.verify}</a>}
+              {it.verifyUrl && <a href={it.verifyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 link"><Icon name="external" className="h-4 w-4" />{u.verify}</a>}
               {it.credentialId && <span className="text-muted">{u.credential} : <code className="text-xs">{it.credentialId}</code></span>}
             </p>
           )}

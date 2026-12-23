@@ -3,7 +3,7 @@ import { whatsappLink } from "@root/site.config";
 import { href, type Locale } from "@/lib/i18n";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { getProjects } from "@/lib/content";
-import { pillars, services, skillName } from "@/content/profile";
+import { services, skillName } from "@/content/profile";
 import { getUi } from "@/content/ui";
 import { Icon } from "@/components/Icon";
 import { Faq } from "@/components/Faq";
@@ -42,19 +42,15 @@ export default async function ServicesPage({ params }: P) {
 
       <section className="container-page mt-12 grid gap-6 md:grid-cols-2">
         {services.map((s) => {
-          const pillar = pillars.find((p) => p.id === s.id);
           const proofs = projects.filter((p) => p.tools.some((t) => s.skills.includes(t)) && !p.inProgress);
           const msg = fr ? `Bonjour Constant, je souhaite un devis pour : ${s.name.fr}.` : `Hello Constant, I'd like a quote for: ${s.name.en}.`;
           return (
             <article key={s.id} id={s.id} className="card flex flex-col p-6 md:p-8">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name={pillar?.icon ?? "chart"} /></span>
-                <h2 className="text-xl font-semibold">{s.name[locale]}</h2>
-              </div>
+              <h2 className="text-2xl">{s.name[locale]}</h2>
               <p className="mt-3 text-muted">{s.pitch[locale]}</p>
-              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-accent">{u.deliverables}</h3>
+              <h3 className="mt-6 text-base text-accent">{u.deliverables}</h3>
               <ul className="mt-2 grid gap-2">
-                {s.deliverables.map((d) => <li key={d.fr} className="flex gap-2 text-sm"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-ok" />{d[locale]}</li>)}
+                {s.deliverables.map((d) => <li key={d.fr} className="flex gap-2 text-sm"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{d[locale]}</li>)}
               </ul>
               <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-surface-2 p-4 text-sm">
                 <div><dt className="text-muted">{u.typicalDelay}</dt><dd className="font-semibold">{s.delay[locale]}</dd></div>
@@ -62,7 +58,7 @@ export default async function ServicesPage({ params }: P) {
               </dl>
               {proofs.length > 0 && (
                 <p className="mt-4 text-sm text-muted">{u.provenBy} : {proofs.map((p, i) => (
-                  <span key={p.slug}>{i > 0 && ", "}<Link className="font-semibold text-brand hover:underline" href={href(locale, "projects", p.slug)}>{p.title[locale]}</Link></span>
+                  <span key={p.slug}>{i > 0 && ", "}<Link className="link" href={href(locale, "projects", p.slug)}>{p.title[locale]}</Link></span>
                 ))}</p>
               )}
               <p className="mt-2 text-xs text-muted">{s.skills.map((t) => skillName(t, locale)).join(" · ")}</p>
@@ -82,7 +78,7 @@ export default async function ServicesPage({ params }: P) {
             ? ["Échange gratuit de 30 min", "Devis précis sous 48 h", "Réalisation avec points d'étape", "Livraison, formation, suivi"]
             : ["Free 30-min call", "Precise quote within 48 h", "Delivery with checkpoints", "Handover, training, follow-up"]
           ).map((s, i) => (
-            <li key={s} className="card p-5"><span className="num text-sm text-accent">0{i + 1}</span><p className="mt-1 font-semibold">{s}</p></li>
+            <li key={s} className="border-t border-line pt-4"><span className="num text-sm text-accent">{i + 1}</span><p className="mt-1 font-semibold">{s}</p></li>
           ))}
         </ol>
       </section>

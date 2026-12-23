@@ -9,11 +9,11 @@ export const runtime = "nodejs";
 // Pas de césure automatique des mots (« Supabase », « Matplotlib »).
 Font.registerHyphenationCallback((word) => [word]);
 
-const brand = "#2f3bc4", accent = "#9a5b12", muted = "#4b5568";
+const brand = "#0b1020", accent = "#8a5a17", muted = "#5c5750";
 const s = StyleSheet.create({
-  page: { padding: 28, fontSize: 8.8, fontFamily: "Helvetica", color: "#0f172a", lineHeight: 1.4 },
-  head: { flexDirection: "row", gap: 14, alignItems: "center", borderBottom: `2pt solid ${brand}`, paddingBottom: 12, marginBottom: 12 },
-  photo: { width: 62, height: 78, borderRadius: 6, objectFit: "cover" },
+  page: { padding: 28, fontSize: 8.8, fontFamily: "Helvetica", color: "#1c1c1c", lineHeight: 1.4 },
+  head: { flexDirection: "row", gap: 14, alignItems: "center", borderBottom: `2pt solid #c8862e`, paddingBottom: 12, marginBottom: 12 },
+  photo: { width: 62, height: 78, objectFit: "cover" },
   name: { fontSize: 19, fontFamily: "Helvetica-Bold", lineHeight: 1.2, marginBottom: 3 },
   title: { fontSize: 10.5, color: brand, lineHeight: 1.2 },
   contact: { fontSize: 8.5, color: muted, marginTop: 4 },

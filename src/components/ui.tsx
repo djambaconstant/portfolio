@@ -9,7 +9,7 @@ import { Icon, WhatsAppIcon } from "./Icon";
 
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: string }) {
   return (
-    <div className="pattern border-b border-line">
+    <div className="border-b border-line">
       <div className="container-page py-14 md:py-20">
         <h1 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
           {eyebrow && <><span className="eyebrow mb-2 block">{eyebrow}</span>{" "}</>}
@@ -34,7 +34,7 @@ export function SectionTitle({ eyebrow, title, intro, id }: { eyebrow?: string; 
 export function ProjectCard({ p, locale }: { p: Project; locale: Locale }) {
   const u = getUi(locale);
   return (
-    <article className={`card group relative flex flex-col overflow-hidden transition ${p.inProgress ? "" : "hover:-translate-y-0.5 hover:border-brand"}`}>
+    <article className={`card group relative flex flex-col overflow-hidden transition ${p.inProgress ? "" : "hover:border-ochre"}`}>
       <div className="relative aspect-[16/9] overflow-hidden bg-surface-2">
         {p.cover ? (
           <Image src={p.cover} alt={p.coverAlt[locale]} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
@@ -44,7 +44,7 @@ export function ProjectCard({ p, locale }: { p: Project; locale: Locale }) {
         {p.inProgress && <span className="chip chip-text absolute left-3 top-3 !bg-accent-soft !text-accent">{u.inProgress}</span>}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-accent">{domains[p.domain][locale]} · {p.year}</p>
+        <p className="text-sm font-semibold text-accent">{domains[p.domain][locale]} · {p.year}</p>
         <h3 className="mt-1.5 text-lg font-semibold leading-snug">
           {p.inProgress ? p.title[locale] : <Link href={href(locale, "projects", p.slug)} className="after:absolute after:inset-0 after:content-['']">{p.title[locale]}</Link>}
         </h3>
@@ -55,7 +55,7 @@ export function ProjectCard({ p, locale }: { p: Project; locale: Locale }) {
         {p.inProgress ? (
           <span className="mt-auto pt-5 text-sm font-semibold text-muted">{u.soon}</span>
         ) : (
-          <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-brand">{u.readCase} <Icon name="arrow" className="h-4 w-4" /></span>
+          <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm link">{u.readCase}</span>
         )}
       </div>
     </article>
@@ -66,10 +66,10 @@ export function ProjectCard({ p, locale }: { p: Project; locale: Locale }) {
 function ProjectPlaceholder({ p, locale }: { p: Project; locale: Locale }) {
   const m = p.metrics[0];
   return (
-    <div className="pattern absolute inset-0 flex flex-col justify-end bg-gradient-to-br from-brand-soft to-accent-soft p-5">
+    <div className="absolute inset-0 flex flex-col justify-end border-b border-line p-5">
       {m ? (
         <>
-          <span className="num text-4xl text-brand-strong">{m.value}</span>
+          <span className="num text-5xl text-brand-strong">{m.value}</span>
           <span className="text-sm text-muted">{m.label[locale]}</span>
         </>
       ) : (
@@ -83,14 +83,13 @@ export function ContactCta({ locale, title, text }: { locale: Locale; title: str
   const u = getUi(locale);
   return (
     <section className="container-page mt-20" aria-labelledby="cta-title">
-      <div className="relative overflow-hidden rounded-3xl bg-brand-strong px-6 py-12 text-white md:px-12 dark:bg-brand-soft">
-        <div className="pattern absolute inset-0 opacity-10" aria-hidden="true" />
-        <div className="relative max-w-2xl">
-          <h2 id="cta-title" className="text-2xl font-semibold md:text-3xl">{title}</h2>
-          <p className="mt-3 text-white/85 dark:text-muted">{text}</p>
+      <div className="border-t-[3px] border-ochre bg-night px-6 py-14 text-cream md:px-12 dark:bg-surface-2">
+        <div className="max-w-2xl">
+          <h2 id="cta-title" className="!text-cream text-2xl md:text-3xl">{title}</h2>
+          <p className="mt-3 text-cream/80">{text}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={href(locale, "contact")} className="btn bg-white text-brand-strong hover:bg-accent-soft dark:bg-brand dark:text-bg" data-umami-event="cta-final-contact">{u.contactMe} <Icon name="arrow" /></Link>
-            <a href={whatsappLink(u.whatsappMsg)} target="_blank" rel="noopener noreferrer" className="btn border border-white/40 text-white hover:bg-white/10 dark:text-ink" data-umami-event="cta-final-whatsapp">
+            <Link href={href(locale, "contact")} className="btn btn-ochre" data-umami-event="cta-final-contact">{u.contactMe} <Icon name="arrow" /></Link>
+            <a href={whatsappLink(u.whatsappMsg)} target="_blank" rel="noopener noreferrer" className="btn border border-cream/40 text-cream hover:bg-cream/10" data-umami-event="cta-final-whatsapp">
               <WhatsAppIcon className="h-5 w-5" /> WhatsApp
             </a>
           </div>

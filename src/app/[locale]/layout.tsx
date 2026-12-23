@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Work_Sans } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@root/site.config";
@@ -14,14 +14,13 @@ import { themeScript } from "@/components/ThemeToggle";
 import "../globals.css";
 
 // next/font télécharge les polices au build et les sert depuis le site (aucun appel à Google Fonts).
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-jakarta", display: "swap" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-mono-jb", display: "swap" });
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["500"], variable: "--font-fraunces", display: "swap" });
+const workSans = Work_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-work-sans", display: "swap" });
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f8f9fc" }, { media: "(prefers-color-scheme: dark)", color: "#0b1020" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f3ec" }, { media: "(prefers-color-scheme: dark)", color: "#0b1020" }],
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -77,7 +76,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_SRC ?? "https://cloud.umami.is/script.js";
 
   return (
-    <html lang={locale} className={`${jakarta.variable} ${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${fraunces.variable} ${workSans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd data={person} />

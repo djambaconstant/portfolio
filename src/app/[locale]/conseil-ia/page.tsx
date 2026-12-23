@@ -47,9 +47,9 @@ export default async function AiPage({ params }: P) {
         <SectionTitle eyebrow={fr ? "Méthode" : "Method"} title={fr ? "Un accompagnement en 5 étapes" : "A 5-step engagement"} />
         <ol className="grid gap-4 md:grid-cols-5">
           {aiSteps.map((s, i) => (
-            <li key={s.name.fr} className="card p-5">
-              <span className="grid h-9 w-9 place-items-center num rounded-full bg-accent-soft text-sm text-accent">{i + 1}</span>
-              <h3 className="mt-3 font-semibold">{s.name[locale]}</h3>
+            <li key={s.name.fr} className="border-t border-line pt-4">
+              <span className="num text-sm text-accent">{i + 1}</span>
+              <h3 className="mt-1 text-lg">{s.name[locale]}</h3>
               <p className="mt-2 text-sm text-muted">{s.text[locale]}</p>
             </li>
           ))}
@@ -59,11 +59,10 @@ export default async function AiPage({ params }: P) {
       <section className="container-page mt-16">
         <SectionTitle eyebrow={fr ? "Cas d'usage" : "Use cases"} title={fr ? "Où l'IA fait gagner du temps dès le premier mois" : "Where AI saves time from the first month"}
           intro={fr ? "Exemples d'usages que je mets en place ; chaque cas est adapté à vos outils et validé avec vos équipes." : "Examples of what I set up; each case is adapted to your tools and validated with your teams."} />
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid border-b border-line sm:grid-cols-2 sm:gap-x-12">
           {aiUseCases.map((c) => (
-            <li key={c.name.fr} className="card flex gap-4 p-5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="spark" /></span>
-              <div><h3 className="font-semibold">{c.name[locale]}</h3><p className="mt-1 text-sm text-muted">{c.text[locale]}</p></div>
+            <li key={c.name.fr} className="border-t border-line py-5">
+              <h3 className="text-lg">{c.name[locale]}</h3><p className="mt-1 text-sm text-muted">{c.text[locale]}</p>
             </li>
           ))}
         </ul>
@@ -76,7 +75,7 @@ export default async function AiPage({ params }: P) {
             {(fr
               ? ["Aucune donnée sensible envoyée à un outil sans votre accord", "Validation humaine des contenus produits par l'IA", "Règles d'usage écrites pour vos équipes", "Respect de la loi ivoirienne n° 2013-450 sur les données personnelles"]
               : ["No sensitive data sent to any tool without your consent", "Human review of AI-generated content", "Written usage rules for your teams", "Compliance with Ivorian personal data law no. 2013-450"]
-            ).map((t) => <li key={t} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-ok" />{t}</li>)}
+            ).map((t) => <li key={t} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{t}</li>)}
           </ul>
         </div>
         <div className="card p-6">
@@ -84,7 +83,7 @@ export default async function AiPage({ params }: P) {
           <ul className="mt-3 grid gap-2 text-sm">
             {aiCerts.map((c) => <li key={c.title.fr}><span className="font-semibold">{c.title[locale]}</span> — {c.org} · {c.period[locale]}</li>)}
           </ul>
-          <Link href={href(locale, "journey")} className="mt-4 inline-block text-sm font-semibold text-brand hover:underline">{fr ? "Voir toutes les certifications →" : "See all certifications →"}</Link>
+          <Link href={href(locale, "journey")} className="mt-4 inline-block text-sm link">{fr ? "Voir toutes les certifications" : "See all certifications"}</Link>
         </div>
       </section>
 

@@ -19,12 +19,11 @@ export function Header({ locale }: { locale: Locale }) {
   const isActive = (k: RouteKey) => pathname.startsWith(href(locale, k));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn btn-primary">{u.skip}</a>
       <div className="container-page flex h-16 items-center justify-between gap-3">
-        <Link href={href(locale, "home")} className="flex items-center gap-2.5 font-semibold">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-sm text-white dark:text-bg">CF</span><span className="sr-only sm:hidden">Constant Foksouna</span>
-          <span className="font-display hidden whitespace-nowrap leading-tight sm:block">Constant Foksouna<span className="block font-sans text-xs font-normal text-muted">Data · IA · Web</span></span>
+        <Link href={href(locale, "home")} className="font-display text-lg leading-tight text-brand-strong sm:whitespace-nowrap">
+          Constant Foksouna<span className="hidden font-sans text-xs font-normal text-muted sm:block">Data · IA · Web</span>
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden xl:block">
@@ -43,7 +42,7 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="flex items-center gap-1">
           <LangSwitch locale={locale} label={u.switchLang} />
           <ThemeToggle label={u.theme} />
-          <Link href={href(locale, "contact")} className="btn btn-primary ml-1 max-[399px]:!hidden" data-umami-event="cta-header-contact">{u.contactMe}</Link>
+          <Link href={href(locale, "contact")} className="btn btn-primary ml-1 max-[479px]:!hidden" data-umami-event="cta-header-contact">{u.contactMe}</Link>
           <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl xl:hidden" aria-expanded={open} aria-controls="mobile-nav"
             aria-label={open ? u.close : u.menu} onClick={() => setOpen((v) => !v)}>
             <Icon name={open ? "close" : "menu"} />

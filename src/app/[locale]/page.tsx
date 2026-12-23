@@ -38,40 +38,35 @@ export default async function Home({ params }: P) {
   return (
     <>
       {/* F01 — Accueil */}
-      <section className="pattern overflow-x-clip border-b border-line">
-        <div className="container-page grid items-center gap-8 py-8 md:grid-cols-[1.25fr_1fr] md:py-20">
-          <div className="reveal">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold">
-              <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ok" /></span>
-              {profile.availability[locale]}
-            </p>
-            <h1 className="mt-5 text-[2rem] font-semibold leading-[1.15] tracking-tight md:text-5xl">
+      <section className="border-b border-line">
+        <div className="container-page grid items-center gap-10 py-10 md:grid-cols-[1.4fr_1fr] md:gap-16 md:py-24">
+          <div>
+            <div className="mb-5 h-[3px] w-12 bg-ochre" aria-hidden="true" />
+            <h1 className="text-[2rem] font-semibold leading-[1.15] tracking-tight md:text-5xl">
               <span className="eyebrow mb-3 block">{fr ? "Data Scientist et consultant IA à Abidjan" : "Data Scientist & AI consultant in Abidjan"}</span>{" "}
-              {fr ? <>Vos données en <span className="text-brand">décisions</span>, l&apos;IA dans votre <span className="text-accent">quotidien</span>.</> : <>Your data into <span className="text-brand">decisions</span>, AI into your <span className="text-accent">daily work</span>.</>}
+              {fr ? "Vos données en décisions, l'IA dans votre quotidien." : "Your data into decisions, AI into your daily work."}
             </h1>
             <p className="mt-4 text-base text-muted md:text-lg">
               <strong className="font-semibold text-ink">{profile.fullName}</strong> — {profile.title[locale]}. {profile.promise[locale]}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <p className="mt-3 text-sm text-muted">{profile.availability[locale]}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-6">
               <Link href={href(locale, "contact")} className="btn btn-primary" data-umami-event="cta-hero-contact">{u.contactMe} <Icon name="arrow" /></Link>
-              <Link href={href(locale, "projects")} className="btn btn-ghost" data-umami-event="cta-hero-projects">{u.seeProjects}</Link>
+              <Link href={href(locale, "projects")} className="link" data-umami-event="cta-hero-projects">{u.seeProjects}</Link>
             </div>
           </div>
           <div className="mx-auto w-52 md:w-full md:max-w-md">
-            <div className="relative">
-              <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-accent-soft" aria-hidden="true" />
-              <Image src="/images/constant-foksouna.webp" alt={fr ? "Portrait de Djamba Constant Foksouna en costume" : "Portrait of Djamba Constant Foksouna in a suit"}
-                width={1000} height={1250} priority quality={85} sizes="(min-width: 768px) 448px, 208px" className="relative rounded-[1.75rem] border border-line object-cover" />
-            </div>
+            <Image src="/images/constant-foksouna.webp" alt={fr ? "Portrait de Djamba Constant Foksouna en costume" : "Portrait of Djamba Constant Foksouna in a suit"}
+              width={1000} height={1250} priority quality={85} sizes="(min-width: 768px) 448px, 208px" className="border-b-[3px] border-ochre object-cover" />
           </div>
         </div>
       </section>
 
       {/* Chiffres clés */}
       <section className="container-page mt-14" aria-label={fr ? "Chiffres clés" : "Key figures"}>
-        <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
           {stats.map((s) => (
-            <li key={s.label} className="card p-4 md:p-5">
+            <li key={s.label} className="border-t border-line pt-4">
               <p className="num text-2xl text-brand md:text-3xl">{s.value}</p>
               <p className="mt-1 text-xs text-muted md:text-sm">{s.label}</p>
             </li>
@@ -80,25 +75,24 @@ export default async function Home({ params }: P) {
       </section>
 
       {/* Piliers */}
-      <section className="container-page mt-20">
+      <section className="container-page mt-24">
         <SectionTitle eyebrow={fr ? "Ce que je fais" : "What I do"} title={fr ? "Quatre expertises, une seule logique : des résultats mesurables" : "Four areas, one goal: measurable results"} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="border-b border-line">
           {pillars.map((p) => (
-            <li key={p.id} className="card p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name={p.icon} /></span>
-              <h3 className="mt-4 font-semibold">{p.name[locale]}</h3>
-              <p className="mt-2 text-sm text-muted">{p.text[locale]}</p>
+            <li key={p.id} className="grid gap-2 border-t border-line py-6 md:grid-cols-[1fr_2fr] md:gap-10 md:py-8">
+              <h3 className="text-xl md:text-2xl">{p.name[locale]}</h3>
+              <p className="text-muted">{p.text[locale]}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-3 text-sm">
-          <Link href={href(locale, "services")} className="font-semibold text-brand hover:underline">{fr ? "Voir les offres Djamba Group →" : "See Djamba Group offers →"}</Link>
-          <Link href={href(locale, "ai")} className="font-semibold text-brand hover:underline">{fr ? "Conseil IA pour entreprises →" : "AI consulting for companies →"}</Link>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          <Link href={href(locale, "services")} className="link">{fr ? "Voir les offres Djamba Group" : "See Djamba Group offers"}</Link>
+          <Link href={href(locale, "ai")} className="link">{fr ? "Conseil IA pour entreprises" : "AI consulting for companies"}</Link>
         </div>
       </section>
 
       {/* Projets phares */}
-      <section className="container-page mt-20">
+      <section className="container-page mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle eyebrow={fr ? "Études de cas" : "Case studies"} title={fr ? "Projets phares" : "Featured projects"} intro={fr ? "Chaque projet : la question métier, les données, la méthode, le résultat chiffré et le code." : "Each project: the business question, data, method, measured result and code."} />
           <Link href={href(locale, "projects")} className="btn btn-ghost mb-8">{u.allProjects} <Icon name="arrow" /></Link>
@@ -110,7 +104,7 @@ export default async function Home({ params }: P) {
 
       {/* F12 — Témoignages (publiés uniquement avec accord écrit) */}
       {testimonials.length > 0 && (
-        <section className="container-page mt-20">
+        <section className="container-page mt-24">
           <SectionTitle eyebrow={fr ? "Témoignages" : "Testimonials"} title={fr ? "Ils m'ont fait confiance" : "They trusted me"} />
           <div className="grid gap-5 md:grid-cols-3">
             {testimonials.map((t) => (

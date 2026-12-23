@@ -145,7 +145,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
       <label className="flex gap-3 text-sm text-muted">
         <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand)]" />
-        <span>{t.consent} <Link href={`${href(locale, "legal")}#confidentialite`} className="font-semibold text-brand hover:underline">{t.privacy}</Link></span>
+        <span>{t.consent} <Link href={`${href(locale, "legal")}#confidentialite`} className="link">{t.privacy}</Link></span>
       </label>
 
       {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} data-language={locale} />}

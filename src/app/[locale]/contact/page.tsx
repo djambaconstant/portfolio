@@ -44,7 +44,7 @@ export default async function ContactPage({ params }: P) {
           </div>
           <div className="card grid gap-2 p-5">
             <h2 className="font-semibold">{u.links}</h2>
-            <EmailLink className="btn btn-ghost w-full !px-3" />
+            <EmailLink className="btn btn-ghost w-full !px-2 text-sm" />
             <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer me" className="btn btn-ghost w-full" data-umami-event="contact-linkedin"><Icon name="linkedin" /> LinkedIn</a>
             <a href={siteConfig.github} target="_blank" rel="noopener noreferrer me" className="btn btn-ghost w-full" data-umami-event="contact-github"><Icon name="github" /> GitHub</a>
             {siteConfig.freelance.map((f) => <a key={f.url} href={f.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">{f.label}</a>)}

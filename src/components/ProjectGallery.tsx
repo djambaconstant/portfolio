@@ -29,7 +29,7 @@ export function ProjectGallery({ items, domains, tools, labels }: { items: Item[
       <div className="flex flex-wrap gap-2">
         {[{ value: "", label: labels.all }, ...opts].map((o) => (
           <button key={o.value || "all"} type="button" aria-pressed={current === o.value} onClick={() => set(k, o.value)}
-            className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold transition ${current === o.value ? "border-brand bg-brand text-white dark:text-bg" : "border-line bg-surface text-muted hover:border-brand hover:text-brand"}`}>
+            className={`min-h-10 rounded-lg border px-3.5 text-sm font-semibold transition ${current === o.value ? "border-brand bg-brand text-on-brand" : "border-line bg-surface text-muted hover:border-brand hover:text-brand"}`}>
             {o.label}
           </button>
         ))}
@@ -44,7 +44,7 @@ export function ProjectGallery({ items, domains, tools, labels }: { items: Item[
         {group(labels.tool, "outil", tools, tool)}
         <div className="flex items-center justify-between text-sm">
           <p aria-live="polite" className="font-semibold">{labels.results[Math.min(shown.length, 2)].replace("{n}", String(shown.length))}</p>
-          {(domain || tool) && <button type="button" className="font-semibold text-brand hover:underline" onClick={() => router.replace(pathname, { scroll: false })}>{labels.reset}</button>}
+          {(domain || tool) && <button type="button" className="link" onClick={() => router.replace(pathname, { scroll: false })}>{labels.reset}</button>}
         </div>
       </div>
       {shown.length ? (
