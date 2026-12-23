@@ -29,7 +29,7 @@ export default async function LegalPage({ params }: P) {
             <p className="mt-3"><strong>{siteConfig.name}</strong>, fondateur de Djamba Group, {siteConfig.city}, {siteConfig.country}. Contact : formulaire de la page Contact ou WhatsApp {siteConfig.whatsappDisplay}.</p>
             <div className="mt-3"><EmailLink /></div>
             <h2 className={h2 + " text-ink"}>Hébergement</h2>
-            <p className="mt-3">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.</p>
+            <p className="mt-3">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).</p>
             <h2 className={h2 + " text-ink"}>Propriété intellectuelle</h2>
             <p className="mt-3">Les textes, visuels et études de cas sont la propriété de {siteConfig.name}, sauf mention contraire. Le code des projets publié sur GitHub suit sa propre licence. Les données publiques citées (FAO, NASA, NOAA…) restent soumises aux conditions de leurs producteurs.</p>
 
@@ -52,7 +52,7 @@ export default async function LegalPage({ params }: P) {
             <p className="mt-3"><strong>{siteConfig.name}</strong>, founder of Djamba Group, {siteConfig.city}, {siteConfig.country}. Contact: the form on the Contact page or WhatsApp {siteConfig.whatsappDisplay}.</p>
             <div className="mt-3"><EmailLink /></div>
             <h2 className={h2 + " text-ink"}>Hosting</h2>
-            <p className="mt-3">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com.</p>
+            <p className="mt-3">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA (vercel.com).</p>
             <h2 className={h2 + " text-ink"}>Intellectual property</h2>
             <p className="mt-3">Texts, visuals and case studies belong to {siteConfig.name} unless stated otherwise. Project code on GitHub follows its own license. Public data cited (FAO, NASA, NOAA…) remains subject to its producers&apos; terms.</p>
             <h2 id="confidentialite" className={h2 + " scroll-mt-24 text-ink"}>Privacy policy</h2>

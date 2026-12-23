@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const l = (isLocale(locale) ? locale : "fr") as Locale;
   return {
     metadataBase: new URL(siteConfig.url),
-    title: { default: `${profile.fullName} — ${profile.title[l]}`, template: `%s · ${siteConfig.shortName}` },
+    title: { default: `${profile.fullName} | ${profile.title[l]}`, template: `%s · ${siteConfig.shortName}` },
     description: profile.promise[l],
     authors: [{ name: profile.fullName }],
     creator: profile.fullName,

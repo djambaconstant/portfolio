@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: P) {
   return pageMetadata({
     locale, route: "skills",
     title: locale === "fr" ? "Compétences : Python, SQL, Power BI, IA" : "Skills: Python, SQL, Power BI, AI",
-    description: locale === "fr" ? "Chaque compétence est reliée aux projets qui la prouvent : Python, SQL, Power BI, statistiques, Machine Learning, React, Next.js, n8n, IA." : "Every skill links to the projects that prove it: Python, SQL, Power BI, statistics, Machine Learning, React, Next.js, n8n, AI.",
+    description: locale === "fr" ? "Compétences de Djamba Constant Foksouna et projets associés : Python, SQL, Power BI, statistiques, Machine Learning, React, Next.js, n8n, IA." : "Skills of Djamba Constant Foksouna and related projects: Python, SQL, Power BI, statistics, Machine Learning, React, Next.js, n8n, AI.",
   });
 }
 
@@ -25,8 +25,8 @@ export default async function SkillsPage({ params }: P) {
 
   return (
     <>
-      <PageHeader eyebrow={fr ? "Compétences data science et IA" : "Data science and AI skills"} title={fr ? "Des compétences prouvées par des projets" : "Skills backed by projects"}
-        intro={fr ? "Cliquez sur une compétence pour voir les projets qui l'utilisent. Les niveaux « notions » sont indiqués honnêtement." : "Click a skill to see the projects that use it. Basic levels are stated honestly."} />
+      <PageHeader eyebrow={fr ? "Compétences data science et IA" : "Data science and AI skills"} title={fr ? "Compétences et projets associés" : "Skills and related projects"}
+        intro={fr ? "Cliquez sur une compétence pour voir les projets qui l'utilisent. La mention « notions » indique un niveau de base." : "Click a skill to see the projects that use it. The label \"basic\" marks an entry level."} />
       <div className="container-page mt-12 grid gap-8">
         {skillGroups.map((g) => (
           <section key={g.name.fr} aria-labelledby={`g-${g.name.en}`}>
@@ -40,7 +40,7 @@ export default async function SkillsPage({ params }: P) {
                     <details className="group p-4" open={false}>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
                         <span className="font-semibold">{name}{s.level && <span className="ml-2 rounded-xs bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">{s.level[locale]}</span>}</span>
-                        <span className="chip shrink-0">{used.length} {fr ? `projet${used.length > 1 ? "s" : ""}` : `project${used.length > 1 ? "s" : ""}`}</span>
+                        {used.length > 0 && <span className="chip shrink-0">{u.filters.results(used.length)}</span>}
                       </summary>
                       <div className="mt-3 border-t border-line pt-3 text-sm">
                         {used.length ? (
@@ -48,7 +48,7 @@ export default async function SkillsPage({ params }: P) {
                             {used.map((p) => <li key={p.slug}><Link className="link" href={href(locale, "projects", p.slug)}>{p.title[locale]}</Link></li>)}
                           </ul>
                         ) : (
-                          <p className="text-muted">{fr ? "Utilisée dans mes missions Djamba Group ; étude de cas publique à venir." : "Used in Djamba Group work; public case study coming."}</p>
+                          <p className="text-muted">{fr ? "Pas encore d'étude de cas publiée." : "No published case study yet."}</p>
                         )}
                         {used.length > 0 && <Link className="mt-2 inline-block text-xs text-muted hover:text-brand" href={href(locale, "projects", undefined, `outil=${s.id}`)}>{u.allProjects} →</Link>}
                       </div>
@@ -67,7 +67,7 @@ export default async function SkillsPage({ params }: P) {
           </section>
           <section className="card p-6">
             <h2 className="text-xl font-semibold">{fr ? "Langues" : "Languages"}</h2>
-            <ul className="mt-3 grid gap-2">{languages.map((l) => <li key={l.name.fr}><span className="font-semibold">{l.name[locale]}</span> — <span className="text-muted">{l.level[locale]}</span></li>)}</ul>
+            <ul className="mt-3 grid gap-2">{languages.map((l) => <li key={l.name.fr}><span className="font-semibold">{l.name[locale]}</span>{fr ? " : " : ": "}<span className="text-muted">{l.level[locale]}</span></li>)}</ul>
           </section>
         </div>
       </div>

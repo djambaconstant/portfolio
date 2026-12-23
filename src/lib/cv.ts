@@ -2,7 +2,7 @@ import "server-only";
 import { siteConfig } from "@root/site.config";
 import { certifications, education, experience, languages, profile, skillGroups, softSkills } from "@/content/profile";
 import { getProjects } from "./content";
-import type { Locale } from "./i18n";
+import { metricValue, type Locale } from "./i18n";
 
 /** F05 : le CV web et le CV PDF sont construits à partir de cette fonction, donc toujours à jour. */
 export async function buildCv(locale: Locale) {
@@ -36,7 +36,7 @@ export async function buildCv(locale: Locale) {
       title: p.title[locale],
       summary: p.summary[locale],
       // Les polices PDF standard n'ont pas le signe moins typographique (U+2212).
-      metrics: p.metrics.slice(0, 3).map((m) => `${m.value} ${m.label[locale]}`).join(" · ").replace(/\u2212/g, "-"),
+      metrics: p.metrics.slice(0, 3).map((m) => `${metricValue(m.value, locale)} ${m.label[locale]}`).join(" · ").replace(/\u2212/g, "-"),
       url: p.links.repo ?? "",
     })),
     skills: skillGroups.map((g) => ({
@@ -45,7 +45,7 @@ export async function buildCv(locale: Locale) {
     })),
     education: education.map((e) => ({ period: e.period[locale], title: e.title[locale], org: `${e.org}${e.place ? `, ${e.place[locale]}` : ""}` })),
     certifications: certifications.map((c) => ({ period: c.period[locale], title: c.title[locale], org: c.org })),
-    languages: languages.map((l) => `${l.name[locale]} : ${l.level[locale]}`).join(" · "),
+    languages: languages.map((l) => `${l.name[locale]}${fr ? " :" : ":"} ${l.level[locale]}`).join(" · "),
     soft: softSkills.map((s) => s[locale]),
   };
 }

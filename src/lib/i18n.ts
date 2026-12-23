@@ -52,3 +52,7 @@ export function frOnlySegmentToEn(seg: string): string | null {
   const entry = Object.values(routes).find((r) => r.fr === seg && r.en !== r.fr);
   return entry ? entry.en : null;
 }
+
+/** Les chiffres sont saisis au format français ; l'anglais utilise 5,055 et 11.9%. */
+export const metricValue = (value: string, locale: Locale) =>
+  locale === "fr" ? value : value.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)\s(\d{3})/g, "$1,$2").replace(/\s%/g, "%");

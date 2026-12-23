@@ -37,17 +37,16 @@ export default async function Home({ params }: P) {
 
   return (
     <>
-      {/* F01 — Accueil */}
       <section className="border-b border-line">
         <div className="container-page grid items-center gap-10 py-10 md:grid-cols-[1.4fr_1fr] md:gap-16 md:py-24">
           <div>
             <div className="mb-5 h-[3px] w-12 bg-ochre" aria-hidden="true" />
             <h1 className="text-[2rem] font-semibold leading-[1.15] tracking-tight md:text-5xl">
               <span className="eyebrow mb-3 block">{fr ? "Data Scientist et consultant IA à Abidjan" : "Data Scientist & AI consultant in Abidjan"}</span>{" "}
-              {fr ? "Vos données en décisions, l'IA dans votre quotidien." : "Your data into decisions, AI into your daily work."}
+              {fr ? "Je conçois des tableaux de bord et j'accompagne les entreprises dans l'usage de l'IA." : "I build dashboards and help companies put AI to use."}
             </h1>
             <p className="mt-4 text-base text-muted md:text-lg">
-              <strong className="font-semibold text-ink">{profile.fullName}</strong> — {profile.title[locale]}. {profile.promise[locale]}
+              <strong className="font-semibold text-ink">{profile.fullName}.</strong> {profile.promise[locale]}
             </p>
             <p className="mt-3 text-sm text-muted">{profile.availability[locale]}</p>
             <div className="mt-7 flex flex-wrap items-center gap-6">
@@ -76,7 +75,7 @@ export default async function Home({ params }: P) {
 
       {/* Piliers */}
       <section className="container-page mt-24">
-        <SectionTitle eyebrow={fr ? "Ce que je fais" : "What I do"} title={fr ? "Quatre expertises, une seule logique : des résultats mesurables" : "Four areas, one goal: measurable results"} />
+        <SectionTitle eyebrow={fr ? "Ce que je fais" : "What I do"} title={fr ? "Data, IA, web et automatisation" : "Data, AI, web and automation"} />
         <ul className="border-b border-line">
           {pillars.map((p) => (
             <li key={p.id} className="grid gap-2 border-t border-line py-6 md:grid-cols-[1fr_2fr] md:gap-10 md:py-8">
@@ -102,7 +101,7 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
-      {/* F12 — Témoignages (publiés uniquement avec accord écrit) */}
+      {/* Publiés uniquement avec accord écrit. */}
       {testimonials.length > 0 && (
         <section className="container-page mt-24">
           <SectionTitle eyebrow={fr ? "Témoignages" : "Testimonials"} title={fr ? "Ils m'ont fait confiance" : "They trusted me"} />
@@ -121,7 +120,7 @@ export default async function Home({ params }: P) {
       )}
 
       <ContactCta locale={locale}
-        title={fr ? "Un projet data, IA ou web ? Parlons-en." : "A data, AI or web project? Let's talk."}
+        title={fr ? "Vous avez un projet data, IA ou web ?" : "Do you have a data, AI or web project?"}
         text={fr ? "Recruteur, entreprise ou partenaire : je réponds sous 24 h ouvrées." : "Recruiter, company or partner: I reply within one business day."} />
     </>
   );

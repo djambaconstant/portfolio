@@ -28,7 +28,7 @@ const s = StyleSheet.create({
 
 function CvDoc({ cv, photo }: { cv: Cv; photo: Buffer }) {
   return (
-    <Document title={`CV — ${cv.name}`} author={cv.name} subject={cv.title}>
+    <Document title={`CV ${cv.name}`} author={cv.name} subject={cv.title}>
       <Page size="A4" style={s.page}>
         <View style={s.head}>
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
@@ -46,7 +46,7 @@ function CvDoc({ cv, photo }: { cv: Cv; photo: Buffer }) {
             <Text style={s.h2}>{cv.labels.experience}</Text>
             {cv.experience.map((e) => (
               <View key={e.title} style={s.item}>
-                <Text><Text style={s.bold}>{e.title}</Text> — {e.org}</Text>
+                <Text><Text style={s.bold}>{e.title}</Text> · {e.org}</Text>
                 <Text style={s.small}>{e.period}</Text>
                 {e.points.map((p) => <Text key={p}>• {p}</Text>)}
               </View>
@@ -62,7 +62,7 @@ function CvDoc({ cv, photo }: { cv: Cv; photo: Buffer }) {
             ))}
             <Text style={s.h2}>{cv.labels.education}</Text>
             {cv.education.map((e) => (
-              <View key={e.title} style={s.item}><Text><Text style={s.bold}>{e.title}</Text> — {e.org}</Text><Text style={s.small}>{e.period}</Text></View>
+              <View key={e.title} style={s.item}><Text><Text style={s.bold}>{e.title}</Text> · {e.org}</Text><Text style={s.small}>{e.period}</Text></View>
             ))}
           </View>
           <View style={s.side}>
@@ -72,7 +72,7 @@ function CvDoc({ cv, photo }: { cv: Cv; photo: Buffer }) {
             ))}
             <Text style={s.h2}>{cv.labels.certifications}</Text>
             {cv.certifications.map((c) => (
-              <Text key={c.title} style={{ marginBottom: 2 }}>{c.title} <Text style={s.small}>— {c.org}, {c.period}</Text></Text>
+              <Text key={c.title} style={{ marginBottom: 2 }}>{c.title} <Text style={s.small}>({c.org}, {c.period})</Text></Text>
             ))}
             <Text style={s.h2}>{cv.labels.languages}</Text>
             <Text>{cv.languages}</Text>

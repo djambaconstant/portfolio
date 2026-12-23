@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, whatsappLink } from "@root/site.config";
-import { href, type Locale } from "@/lib/i18n";
+import { href, metricValue, type Locale } from "@/lib/i18n";
 import { getUi } from "@/content/ui";
 import { skillName } from "@/content/profile";
 import { domains, type Project } from "@/lib/content";
@@ -69,7 +69,7 @@ function ProjectPlaceholder({ p, locale }: { p: Project; locale: Locale }) {
     <div className="absolute inset-0 flex flex-col justify-end border-b border-line p-5">
       {m ? (
         <>
-          <span className="num text-5xl text-brand-strong">{m.value}</span>
+          <span className="num text-5xl text-brand-strong">{metricValue(m.value, locale)}</span>
           <span className="text-sm text-muted">{m.label[locale]}</span>
         </>
       ) : (

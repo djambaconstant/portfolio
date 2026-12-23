@@ -21,8 +21,8 @@ const T = {
     privacy: "Politique de confidentialité",
     submit: "Envoyer", sending: "Envoi…",
     ok: "Merci ! Votre message est envoyé. Un accusé de réception arrive par e-mail ; je vous réponds sous 24 h ouvrées.",
-    errors: { invalid: "Vérifiez les champs : nom, e-mail valide et message de 10 caractères minimum.", captcha: "La vérification anti-robot a échoué. Réessayez.", rate_limited: "Trop d'envois. Réessayez dans quelques minutes ou écrivez sur WhatsApp.", unavailable: "Le formulaire n'est pas encore activé. Écrivez-moi sur WhatsApp ou par e-mail (bouton à droite).", network: "Envoi impossible. Vérifiez votre connexion ou écrivez sur WhatsApp." },
-    required: "obligatoire",
+    errors: { invalid: "Vérifiez les champs : nom, e-mail valide et message de 10 caractères minimum.", captcha: "La vérification anti-robot a échoué. Réessayez.", rate_limited: "Trop d'envois. Réessayez dans quelques minutes ou écrivez sur WhatsApp.", unavailable: "Le formulaire n'est pas encore activé. Écrivez-moi sur WhatsApp ou par e-mail.", network: "Envoi impossible. Vérifiez votre connexion ou écrivez sur WhatsApp." },
+    required: "obligatoire", choose: "Choisir",
   },
   en: {
     reason: "Reason for contacting",
@@ -38,8 +38,8 @@ const T = {
     privacy: "Privacy policy",
     submit: "Send", sending: "Sending…",
     ok: "Thank you! Your message has been sent. A confirmation is on its way by email; I'll reply within one business day.",
-    errors: { invalid: "Please check the fields: name, valid email and a message of at least 10 characters.", captcha: "Anti-bot check failed. Please try again.", rate_limited: "Too many submissions. Try again in a few minutes or use WhatsApp.", unavailable: "The form is not active yet. Please message me on WhatsApp or by email (button on the right).", network: "Could not send. Check your connection or use WhatsApp." },
-    required: "required",
+    errors: { invalid: "Please check the fields: name, valid email and a message of at least 10 characters.", captcha: "Anti-bot check failed. Please try again.", rate_limited: "Too many submissions. Try again in a few minutes or use WhatsApp.", unavailable: "The form is not active yet. Please message me on WhatsApp or by email.", network: "Could not send. Check your connection or use WhatsApp." },
+    required: "required", choose: "Select",
   },
 };
 
@@ -117,18 +117,18 @@ export function ContactForm({ locale }: { locale: Locale }) {
       {reason === "recrutement" && (
         <div className="grid gap-5 md:grid-cols-2">
           <label className={lbl}>{t.role}<input name="role" maxLength={160} className={field} /></label>
-          <label className={lbl}>{t.contract}<select name="contract" className={field}><option value="">—</option>{t.contracts.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <label className={lbl}>{t.contract}<select name="contract" className={field}><option value="">{t.choose}</option>{t.contracts.map((c) => <option key={c}>{c}</option>)}</select></label>
         </div>
       )}
       {reason === "client" && (
         <div className="grid gap-5 md:grid-cols-2">
-          <label className={lbl}>{t.service}<select name="service" className={field}><option value="">—</option>{t.services.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <label className={lbl}>{t.service}<select name="service" className={field}><option value="">{t.choose}</option>{t.services.map((c) => <option key={c}>{c}</option>)}</select></label>
           <label className={lbl}>{t.deadline}<input name="deadline" maxLength={80} className={field} /></label>
         </div>
       )}
       {reason === "ia" && (
         <div className="grid gap-5 md:grid-cols-2">
-          <label className={lbl}>{t.companySize}<select name="companySize" className={field}><option value="">—</option>{t.sizes.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <label className={lbl}>{t.companySize}<select name="companySize" className={field}><option value="">{t.choose}</option>{t.sizes.map((c) => <option key={c}>{c}</option>)}</select></label>
           <label className={lbl}>{t.goal}<input name="goal" maxLength={300} className={field} /></label>
         </div>
       )}

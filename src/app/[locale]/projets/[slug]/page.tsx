@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@root/site.config";
-import { href, locales, type Locale } from "@/lib/i18n";
+import { href, locales, metricValue, type Locale } from "@/lib/i18n";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { domains, getProject, getProjects } from "@/lib/content";
 import { profile, skillName } from "@/content/profile";
@@ -109,7 +109,7 @@ export default async function CaseStudy({ params }: P) {
             <ul className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4">
               {p.metrics.map((m) => (
                 <li key={m.value + m.label.fr} className="card p-4">
-                  <p className="num text-2xl text-brand">{m.value}</p>
+                  <p className="num text-2xl text-brand">{metricValue(m.value, locale)}</p>
                   <p className="mt-1 text-xs text-muted">{m.label[locale]}</p>
                 </li>
               ))}
@@ -129,7 +129,7 @@ export default async function CaseStudy({ params }: P) {
         </div>
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="card p-5">
-            <p className="font-semibold">{fr ? "Ce projet vous parle ?" : "Does this project resonate?"}</p>
+            <p className="font-semibold">{fr ? "Vous avez un projet proche ?" : "Do you have a similar project?"}</p>
             <p className="mt-2 text-sm text-muted">{fr ? "Je peux adapter cette approche à vos données." : "I can adapt this approach to your data."}</p>
             <div className="mt-4 grid gap-2">
               <Link href={href(locale, "contact")} className="btn btn-primary" data-umami-event="case-contact">{u.contactMe}</Link>
@@ -138,7 +138,7 @@ export default async function CaseStudy({ params }: P) {
           </div>
         </aside>
       </div>
-      <ContactCta locale={locale} title={fr ? "Parlons de vos données" : "Let's talk about your data"} text={fr ? "Une question métier, des fichiers éparpillés, un tableau de bord à construire : écrivez-moi." : "A business question, scattered files, a dashboard to build: get in touch."} />
+      <ContactCta locale={locale} title={fr ? "Une question sur vos données ?" : "A question about your data?"} text={fr ? "Décrivez-moi ce que vous cherchez à savoir et les données dont vous disposez." : "Tell me what you want to find out and what data you have."} />
     </article>
   );
 }

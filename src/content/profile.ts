@@ -12,16 +12,16 @@ export const profile = {
     en: "Data Scientist · AI Consultant · Founder of Djamba Group",
   } satisfies L,
   promise: {
-    fr: "J'aide les entreprises africaines à transformer leurs données en décisions et à intégrer l'IA dans leur travail — Power BI, Python, SQL, ML, IA et web.",
-    en: "I help African businesses turn their data into decisions and bring AI into their daily work — Power BI, Python, SQL, ML, AI and web.",
+    fr: "Fondateur de Djamba Group à Abidjan et étudiant en Licence Data Science. Je travaille avec Power BI, Python, SQL, n8n et Next.js.",
+    en: "Founder of Djamba Group in Abidjan and Data Science undergraduate. I work with Power BI, Python, SQL, n8n and Next.js.",
   } satisfies L,
   availability: {
     fr: "Disponible : emploi, missions, collaborations",
     en: "Available: jobs, projects, collaborations",
   } satisfies L,
   seeking: {
-    fr: "Un poste (CDI, CDD), des missions ou des collaborations — à Abidjan ou à distance.",
-    en: "A job (permanent or fixed-term), projects or collaborations — in Abidjan or remote.",
+    fr: "Un poste (CDI, CDD), des missions ou des collaborations, à Abidjan ou à distance.",
+    en: "A job (permanent or fixed-term), projects or collaborations, in Abidjan or remote.",
   } satisfies L,
   location: { fr: "Abidjan, Côte d'Ivoire", en: "Abidjan, Côte d'Ivoire" } satisfies L,
   nationality: { fr: "Tchadien", en: "Chadian" } satisfies L,
@@ -52,16 +52,16 @@ export const pillars = [
     id: "web",
     name: { fr: "Développement web", en: "Web development" },
     text: {
-      fr: "Sites et applications React, Next.js et Supabase, rapides et faciles à maintenir.",
-      en: "Fast, maintainable websites and apps with React, Next.js and Supabase.",
+      fr: "Sites vitrines et applications avec React, Next.js et Supabase.",
+      en: "Showcase websites and applications with React, Next.js and Supabase.",
     },
   },
   {
     id: "automation",
     name: { fr: "Automatisation", en: "Automation" },
     text: {
-      fr: "Workflows n8n qui suppriment les tâches répétitives : relances, rapports, synchronisations.",
-      en: "n8n workflows that remove repetitive work: follow-ups, reports, data syncs.",
+      fr: "Workflows n8n pour les tâches répétitives : relances, rapports, synchronisations.",
+      en: "n8n workflows for repetitive tasks: follow-ups, reports, data syncs.",
     },
   },
 ] as const;
@@ -171,7 +171,7 @@ export const experience: TimelineItem[] = [
   {
     kind: "experience",
     period: { fr: "Depuis 2025", en: "Since 2025" },
-    title: { fr: "Fondateur — agence data & web", en: "Founder — data & web agency" },
+    title: { fr: "Fondateur, agence data & web", en: "Founder, data & web agency" },
     org: "Djamba Group",
     place: { fr: "Abidjan", en: "Abidjan" },
     points: [
@@ -210,8 +210,8 @@ export const education: TimelineItem[] = [
 
 /** Renseigner verifyUrl pour chaque certificat (lien public de vérification). */
 export const certifications: TimelineItem[] = [
-  { kind: "certification", period: { fr: "Oct. 2026", en: "Oct 2026" }, title: { fr: "Claude 101", en: "Claude 101" }, org: "Anthropic — Claude Academy", credentialId: "8120414b623ac8781e2cc7fc91972a2e", verifyUrl: "" },
-  { kind: "certification", period: { fr: "Nov. 2026", en: "Nov 2026" }, title: { fr: "Diploma in SQL: Beginner to Advanced Levels", en: "Diploma in SQL: Beginner to Advanced Levels" }, org: "Unithema (3 mois en ligne)", verifyUrl: "" },
+  { kind: "certification", period: { fr: "Oct. 2026", en: "Oct 2026" }, title: { fr: "Claude 101", en: "Claude 101" }, org: "Anthropic (Claude Academy)", credentialId: "8120414b623ac8781e2cc7fc91972a2e", verifyUrl: "" },
+  { kind: "certification", period: { fr: "Nov. 2026", en: "Nov 2026" }, title: { fr: "Diploma in SQL: Beginner to Advanced Levels", en: "Diploma in SQL: Beginner to Advanced Levels" }, org: "Unithema", place: { fr: "3 mois, en ligne", en: "3 months, online" }, verifyUrl: "" },
   { kind: "certification", period: { fr: "Mars 2026", en: "Mar 2026" }, title: { fr: "Réalisez une analyse exploratoire de données", en: "Perform an exploratory data analysis" }, org: "OpenClassrooms", verifyUrl: "" },
   { kind: "certification", period: { fr: "Févr. 2026", en: "Feb 2026" }, title: { fr: "Développez votre culture de données", en: "Develop your data literacy" }, org: "OpenClassrooms", verifyUrl: "" },
   { kind: "certification", period: { fr: "Janv. 2026", en: "Jan 2026" }, title: { fr: "Perfectionnez votre maîtrise de SQL", en: "Master SQL" }, org: "OpenClassrooms", verifyUrl: "" },
@@ -226,7 +226,6 @@ export type Service = {
   name: L;
   pitch: L;
   deliverables: L[];
-  delay: L;
   skills: string[];
 };
 
@@ -234,53 +233,49 @@ export const services: Service[] = [
   {
     id: "data",
     name: { fr: "Data & BI", en: "Data & BI" },
-    pitch: { fr: "Vos chiffres réunis, fiables et lisibles en un coup d'œil.", en: "Your numbers gathered, reliable and readable at a glance." },
+    pitch: { fr: "Regrouper vos données, les contrôler et les présenter dans un tableau de bord.", en: "Bringing your data together, checking it and presenting it in a dashboard." },
     deliverables: [
       { fr: "Audit et nettoyage de vos fichiers Excel ou bases", en: "Audit and cleaning of your Excel files or databases" },
       { fr: "Base de données SQL structurée", en: "Structured SQL database" },
       { fr: "Tableau de bord Power BI publié, avec mesures DAX", en: "Published Power BI dashboard with DAX measures" },
       { fr: "Rapport d'analyse et prise en main", en: "Analysis report and handover session" },
     ],
-    delay: { fr: "2 à 4 semaines", en: "2 to 4 weeks" },
     skills: ["power-bi", "sql", "python"],
   },
   {
     id: "ai",
     name: { fr: "Conseil IA", en: "AI consulting" },
-    pitch: { fr: "Adopter l'IA là où elle fait gagner du temps, sans risque pour vos données.", en: "Adopt AI where it saves time, without risk to your data." },
+    pitch: { fr: "Repérer les tâches où l'IA est utile et fixer des règles pour protéger vos données.", en: "Finding the tasks where AI is useful and setting rules to protect your data." },
     deliverables: [
       { fr: "Diagnostic des usages et des risques", en: "Assessment of use cases and risks" },
       { fr: "Choix des outils et règles d'usage", en: "Tool selection and usage policy" },
       { fr: "Intégration dans vos processus", en: "Integration into your workflows" },
       { fr: "Formation des équipes", en: "Team training" },
     ],
-    delay: { fr: "1 à 6 semaines selon le périmètre", en: "1 to 6 weeks depending on scope" },
     skills: ["ai", "n8n"],
   },
   {
     id: "web",
     name: { fr: "Développement web", en: "Web development" },
-    pitch: { fr: "Un site ou une application qui travaille pour vous.", en: "A website or app that works for you." },
+    pitch: { fr: "Concevoir et mettre en ligne votre site ou votre application.", en: "Designing your website or application and putting it online." },
     deliverables: [
       { fr: "Site vitrine ou application Next.js", en: "Showcase website or Next.js app" },
       { fr: "Base Supabase et espace d'administration", en: "Supabase backend and admin area" },
       { fr: "Référencement de base et mise en ligne", en: "Basic SEO and deployment" },
       { fr: "Maintenance sur demande", en: "Maintenance on request" },
     ],
-    delay: { fr: "2 à 6 semaines", en: "2 to 6 weeks" },
     skills: ["nextjs", "react", "supabase"],
   },
   {
     id: "automation",
     name: { fr: "Automatisation", en: "Automation" },
-    pitch: { fr: "Les tâches répétitives se font seules, vos équipes se concentrent sur l'essentiel.", en: "Repetitive tasks run on their own, your team focuses on what matters." },
+    pitch: { fr: "Confier à n8n des tâches que vos équipes refont chaque semaine à la main.", en: "Handing over to n8n the tasks your team redoes by hand every week." },
     deliverables: [
       { fr: "Cartographie des tâches à automatiser", en: "Map of tasks to automate" },
       { fr: "Workflows n8n (relances, rapports, synchronisations)", en: "n8n workflows (follow-ups, reports, syncs)" },
       { fr: "Alertes e-mail, WhatsApp ou Telegram", en: "Email, WhatsApp or Telegram alerts" },
       { fr: "Documentation et transfert", en: "Documentation and handover" },
     ],
-    delay: { fr: "1 à 3 semaines", en: "1 to 3 weeks" },
     skills: ["n8n", "ai"],
   },
 ];
@@ -291,11 +286,11 @@ export const aiSteps: { name: L; text: L }[] = [
   { name: { fr: "Choix des outils", en: "Tool selection" }, text: { fr: "Sélection d'outils adaptés à votre budget et règles d'usage claires (données sensibles, validation humaine).", en: "Tools that fit your budget, with clear usage rules (sensitive data, human review)." } },
   { name: { fr: "Intégration", en: "Integration" }, text: { fr: "Mise en place dans vos processus : assistants, automatisations n8n, connexion à vos documents.", en: "Rollout in your processes: assistants, n8n automations, connection to your documents." } },
   { name: { fr: "Formation des équipes", en: "Team training" }, text: { fr: "Ateliers pratiques, en français, sur vos propres cas : rédiger, analyser, vérifier.", en: "Hands-on workshops on your own cases: writing, analysing, checking." } },
-  { name: { fr: "Suivi", en: "Follow-up" }, text: { fr: "Mesure du temps gagné et ajustements après 30 et 90 jours.", en: "Measuring time saved and adjusting after 30 and 90 days." } },
+  { name: { fr: "Suivi", en: "Follow-up" }, text: { fr: "Mesure du temps gagné, puis ajustements.", en: "Measuring the time saved, then adjusting." } },
 ];
 
 export const aiUseCases: { name: L; text: L }[] = [
-  { name: { fr: "Rédaction et synthèse", en: "Writing and summarizing" }, text: { fr: "Comptes rendus, courriers, synthèses de rapports, en gardant un humain dans la boucle.", en: "Minutes, letters and report summaries, with a human in the loop." } },
+  { name: { fr: "Rédaction et synthèse", en: "Writing and summarizing" }, text: { fr: "Comptes rendus, courriers, synthèses de rapports, relus par une personne avant envoi.", en: "Minutes, letters and report summaries, reviewed by a person before sending." } },
   { name: { fr: "Analyse de données assistée", en: "AI-assisted data analysis" }, text: { fr: "Questions en langage naturel sur vos fichiers, avec contrôle des chiffres.", en: "Plain-language questions on your files, with figure checks." } },
   { name: { fr: "Service client", en: "Customer service" }, text: { fr: "Réponses types et tri des demandes entrantes (WhatsApp, e-mail).", en: "Draft replies and triage of incoming requests (WhatsApp, email)." } },
   { name: { fr: "Automatisation des processus", en: "Process automation" }, text: { fr: "Workflows n8n qui combinent IA et vos outils existants.", en: "n8n workflows combining AI with your existing tools." } },
@@ -304,12 +299,12 @@ export const aiUseCases: { name: L; text: L }[] = [
 /* ---------- À propos ---------- */
 export const aboutStory: L[] = [
   {
-    fr: "Je suis né à N'Djamena, au Tchad. Mon parcours scolaire m'a mené au Bénin, puis au Cameroun — cinq ans à Dschang —, de retour au Tchad pour le baccalauréat, et aujourd'hui en Côte d'Ivoire.",
-    en: "I was born in N'Djamena, Chad. My schooling took me to Benin, then Cameroon — five years in Dschang —, back to Chad for my baccalaureate, and now to Côte d'Ivoire.",
+    fr: "Je suis né à N'Djamena, au Tchad. Mon parcours scolaire m'a mené au Bénin, puis au Cameroun, où j'ai passé cinq ans à Dschang. Je suis revenu au Tchad pour le baccalauréat et je vis aujourd'hui en Côte d'Ivoire.",
+    en: "I was born in N'Djamena, Chad. My schooling took me to Benin, then Cameroon, where I spent five years in Dschang. I went back to Chad for my baccalaureate and now live in Côte d'Ivoire.",
   },
   {
-    fr: "Ces déménagements m'ont appris à m'adapter vite, à écouter avant de proposer et à comprendre deux régions d'Afrique, centrale et de l'Ouest. C'est ce que j'apporte à chaque projet : partir du terrain, pas d'un modèle tout fait.",
-    en: "Moving so often taught me to adapt fast, to listen before proposing, and to understand two African regions, Central and West. That is what I bring to every project: starting from the field, not from a ready-made template.",
+    fr: "Ces déménagements m'ont appris à m'adapter vite et à écouter avant de proposer. Ils m'ont aussi fait connaître deux régions, l'Afrique centrale et l'Afrique de l'Ouest.",
+    en: "Moving so often taught me to adapt fast and to listen before proposing. It also gave me first-hand knowledge of two regions, Central and West Africa.",
   },
   {
     fr: "En 2025, j'ai fondé Djamba Group à Abidjan pour aider les entreprises à mieux utiliser leurs données, puis l'IA. En parallèle, je poursuis une Licence Data Science à l'Institut CERCO.",
@@ -323,6 +318,6 @@ export const aboutStory: L[] = [
 
 export const values: { name: L; text: L }[] = [
   { name: { fr: "Exactitude", en: "Accuracy" }, text: { fr: "Des chiffres vérifiés et des limites dites clairement.", en: "Checked figures and clearly stated limits." } },
-  { name: { fr: "Utilité", en: "Usefulness" }, text: { fr: "Chaque analyse doit permettre une décision.", en: "Every analysis should enable a decision." } },
-  { name: { fr: "Transmission", en: "Knowledge sharing" }, text: { fr: "Former les équipes pour qu'elles restent autonomes.", en: "Training teams so they stay autonomous." } },
+  { name: { fr: "Utilité", en: "Usefulness" }, text: { fr: "Une analyse doit répondre à la question posée au départ.", en: "An analysis should answer the question asked at the start." } },
+  { name: { fr: "Transmission", en: "Knowledge sharing" }, text: { fr: "Les équipes doivent pouvoir utiliser et modifier seules ce que je livre.", en: "Teams should be able to use and change what I deliver on their own." } },
 ];

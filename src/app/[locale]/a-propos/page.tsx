@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: P) {
 
   return (
     <>
-      <PageHeader eyebrow={fr ? "À propos de Djamba Constant Foksouna" : "About Djamba Constant Foksouna"} title={fr ? "Tchadien, installé à Abidjan, tourné vers l'Afrique" : "Chadian, based in Abidjan, focused on Africa"} />
+      <PageHeader eyebrow={fr ? "À propos de Djamba Constant Foksouna" : "About Djamba Constant Foksouna"} title={fr ? "Tchadien, installé à Abidjan" : "Chadian, based in Abidjan"} />
       <div className="container-page mt-12 grid gap-12 md:grid-cols-[1fr_20rem]">
         <div className="grid gap-5 text-lg leading-relaxed">
           {aboutStory.map((p, i) => <p key={i} className={i === aboutStory.length - 1 ? "border-l-4 border-accent pl-4 italic text-muted" : ""}>{p[locale]}</p>)}

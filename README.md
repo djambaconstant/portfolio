@@ -1,6 +1,6 @@
 Site en ligne : https://djambaconstant.djambagroup.com
 
-# Portfolio — Djamba Constant Foksouna
+# Portfolio de Djamba Constant Foksouna
 
 Site professionnel bilingue (FR / EN) de Djamba Constant Foksouna : Data Scientist, consultant IA et fondateur de Djamba Group (Abidjan).
 

@@ -1,6 +1,6 @@
 import KeystaticApp from "./keystatic";
 
-export const metadata = { title: "Admin — Portfolio", robots: { index: false, follow: false } };
+export const metadata = { title: "Admin | Portfolio", robots: { index: false, follow: false } };
 
 export default function Layout() {
   return (

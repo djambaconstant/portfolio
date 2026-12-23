@@ -20,17 +20,17 @@ export const aiFaq: FaqItem[] = [
     },
   },
   {
-    q: { fr: "Mes données restent-elles confidentielles ?", en: "Do my data stay confidential?" },
+    q: { fr: "Mes données restent-elles confidentielles ?", en: "Does my data stay confidential?" },
     a: {
-      fr: "Oui. Aucune donnée sensible n'est envoyée à un outil sans votre accord, les comptes professionnels sont configurés pour ne pas servir à l'entraînement des modèles, et la démarche respecte la loi ivoirienne n° 2013-450 sur les données personnelles.",
-      en: "Yes. No sensitive data is sent to any tool without your consent, business accounts are configured so your data is not used to train models, and the approach complies with Ivorian personal data law no. 2013-450.",
+      fr: "Oui. Aucune donnée sensible n'est envoyée à un outil sans votre accord. Les règles d'usage sont écrites avec vous, et la démarche respecte la loi ivoirienne n° 2013-450 sur les données personnelles.",
+      en: "Yes. No sensitive data is sent to any tool without your consent. Usage rules are written with you, and the approach complies with Ivorian personal data law no. 2013-450.",
     },
   },
   {
     q: { fr: "Combien de temps dure un accompagnement IA ?", en: "How long does an AI engagement take?" },
     a: {
-      fr: "Le diagnostic prend 30 minutes. Un premier cas d'usage est en général opérationnel en deux à quatre semaines, selon vos outils et la disponibilité de vos équipes. Le tarif se discute selon votre besoin.",
-      en: "The assessment takes 30 minutes. A first use case is usually live within two to four weeks, depending on your tools and your teams' availability. Pricing is discussed based on your needs.",
+      fr: "Le premier échange dure 30 minutes. La suite dépend du nombre d'usages, de vos outils et de la disponibilité de vos équipes. Le calendrier et le tarif sont précisés dans le devis.",
+      en: "The first call takes 30 minutes. The rest depends on the number of use cases, your tools and your teams' availability. The schedule and price are set out in the quote.",
     },
   },
 ];
@@ -46,8 +46,8 @@ export const servicesFaq: FaqItem[] = [
   {
     q: { fr: "Travaillez-vous avec des PME hors d'Abidjan ?", en: "Do you work with SMEs outside Abidjan?" },
     a: {
-      fr: "Oui. Je suis basé à Abidjan et je travaille à distance avec des entreprises de Côte d'Ivoire et d'Afrique francophone, en français ou en anglais.",
-      en: "Yes. I am based in Abidjan and work remotely with companies across Côte d'Ivoire and French-speaking Africa, in French or English.",
+      fr: "Oui. Je suis basé à Abidjan et je peux travailler à distance avec des entreprises de Côte d'Ivoire et d'Afrique francophone, en français ou en anglais.",
+      en: "Yes. I am based in Abidjan and can work remotely with companies across Côte d'Ivoire and French-speaking Africa, in French or English.",
     },
   },
   {

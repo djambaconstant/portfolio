@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: P) {
   return pageMetadata({
     locale, route: "services",
     title: locale === "fr" ? "Power BI, IA et création de site web à Abidjan" : "Power BI, AI and website services in Abidjan",
-    description: locale === "fr" ? "Création de tableaux de bord Power BI, bases de données, conseil IA, sites web et automatisations n8n pour les PME d'Abidjan. Livrables et délais clairs, devis sur demande." : "Power BI dashboard development, databases, AI consulting, websites and n8n automations for SMEs in Abidjan. Clear deliverables and timelines, quote on request.",
+    description: locale === "fr" ? "Création de tableaux de bord Power BI, bases de données, conseil IA, sites web et automatisations n8n pour les PME d'Abidjan. Devis sur demande." : "Power BI dashboard development, databases, AI consulting, websites and n8n automations for SMEs in Abidjan. Quote on request.",
   });
 }
 
@@ -37,7 +37,7 @@ export default async function ServicesPage({ params }: P) {
   return (
     <>
       <JsonLd data={offers} />
-      <PageHeader eyebrow={fr ? "Services data, IA et web — Djamba Group" : "Data, AI and web services — Djamba Group"} title={fr ? "Des offres claires, des livrables concrets" : "Clear offers, concrete deliverables"}
+      <PageHeader eyebrow={fr ? "Services data, IA et web de Djamba Group" : "Data, AI and web services by Djamba Group"} title={fr ? "Services et livrables" : "Services and deliverables"}
         intro={fr ? "Djamba Group est l'agence data & web que j'ai fondée à Abidjan en 2025. Chaque mission démarre par un échange gratuit pour cadrer votre besoin et vous remettre un devis précis." : "Djamba Group is the data & web agency I founded in Abidjan in 2025. Every engagement starts with a free call to scope your need and send you a precise quote."} />
 
       <section className="container-page mt-12 grid gap-6 md:grid-cols-2">
@@ -52,12 +52,11 @@ export default async function ServicesPage({ params }: P) {
               <ul className="mt-2 grid gap-2">
                 {s.deliverables.map((d) => <li key={d.fr} className="flex gap-2 text-sm"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{d[locale]}</li>)}
               </ul>
-              <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-surface-2 p-4 text-sm">
-                <div><dt className="text-muted">{u.typicalDelay}</dt><dd className="font-semibold">{s.delay[locale]}</dd></div>
+              <dl className="mt-6 rounded-xl bg-surface-2 p-4 text-sm">
                 <div><dt className="text-muted">{u.price}</dt><dd className="font-semibold">{u.onRequest}</dd></div>
               </dl>
               {proofs.length > 0 && (
-                <p className="mt-4 text-sm text-muted">{u.provenBy} : {proofs.map((p, i) => (
+                <p className="mt-4 text-sm text-muted">{u.provenBy}{fr ? " : " : ": "}{proofs.map((p, i) => (
                   <span key={p.slug}>{i > 0 && ", "}<Link className="link" href={href(locale, "projects", p.slug)}>{p.title[locale]}</Link></span>
                 ))}</p>
               )}
@@ -75,8 +74,8 @@ export default async function ServicesPage({ params }: P) {
         <h2 className="text-2xl font-semibold">{fr ? "Comment se déroule une mission" : "How an engagement works"}</h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-4">
           {(fr
-            ? ["Échange gratuit de 30 min", "Devis précis sous 48 h", "Réalisation avec points d'étape", "Livraison, formation, suivi"]
-            : ["Free 30-min call", "Precise quote within 48 h", "Delivery with checkpoints", "Handover, training, follow-up"]
+            ? ["Échange gratuit de 30 min", "Devis avec livrables et délais", "Réalisation avec points d'étape", "Livraison, formation, suivi"]
+            : ["Free 30-min call", "Quote with deliverables and timeline", "Delivery with checkpoints", "Handover, training, follow-up"]
           ).map((s, i) => (
             <li key={s} className="border-t border-line pt-4"><span className="num text-sm text-accent">{i + 1}</span><p className="mt-1 font-semibold">{s}</p></li>
           ))}
@@ -85,7 +84,7 @@ export default async function ServicesPage({ params }: P) {
 
       <Faq items={servicesFaq} locale={locale} />
 
-      <ContactCta locale={locale} title={fr ? "Obtenez un devis adapté à votre projet" : "Get a quote tailored to your project"} text={fr ? "Les tarifs dépendent du périmètre : décrivez votre besoin, je vous réponds sous 24 h ouvrées." : "Pricing depends on scope: describe your need and I'll reply within one business day."} />
+      <ContactCta locale={locale} title={fr ? "Demander un devis" : "Request a quote"} text={fr ? "Les tarifs dépendent du périmètre : décrivez votre besoin, je vous réponds sous 24 h ouvrées." : "Pricing depends on scope: describe your need and I'll reply within one business day."} />
     </>
   );
 }

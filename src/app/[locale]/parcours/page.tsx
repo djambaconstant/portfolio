@@ -34,7 +34,7 @@ function Timeline({ items, locale }: { items: TimelineItem[]; locale: Locale }) 
           {(it.verifyUrl || it.credentialId) && (
             <p className="mt-2 flex flex-wrap items-center gap-3 text-sm">
               {it.verifyUrl && <a href={it.verifyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 link"><Icon name="external" className="h-4 w-4" />{u.verify}</a>}
-              {it.credentialId && <span className="text-muted">{u.credential} : <code className="text-xs">{it.credentialId}</code></span>}
+              {it.credentialId && <span className="text-muted">{u.credential}{locale === "fr" ? " : " : ": "}<code className="text-xs">{it.credentialId}</code></span>}
             </p>
           )}
         </li>
@@ -49,7 +49,7 @@ export default async function JourneyPage({ params }: P) {
   return (
     <>
       <PageHeader eyebrow={fr ? "Parcours : expérience, formation, certifications" : "Experience, education, certifications"} title={fr ? "Entrepreneur et étudiant en data science" : "Entrepreneur and data science student"}
-        intro={fr ? "J'apprends en continu et j'applique aussitôt chez mes clients : chaque certification se retrouve dans un projet." : "I learn continuously and apply it right away with clients: every certification shows up in a project."} />
+        intro={fr ? "Mon activité avec Djamba Group, ma formation en data science et les certifications obtenues depuis octobre 2025." : "My work with Djamba Group, my data science studies and the certifications earned since October 2025."} />
       <div className="container-page mt-12 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="xp">
           <h2 id="xp" className="mb-6 text-2xl font-semibold">{fr ? "Expérience" : "Experience"}</h2>

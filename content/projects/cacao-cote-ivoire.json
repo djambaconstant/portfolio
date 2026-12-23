@@ -18,7 +18,7 @@
   "cover": "",
   "coverAlt": { "fr": "", "en": "" },
   "metrics": [
-    { "value": "+35 %", "label": { "fr": "production 2000-2024", "en": "production 2000-2024" } },
+    { "value": "+35 %", "label": { "fr": "de production de cacao en Côte d'Ivoire entre 2000 et 2024 (FAOSTAT)", "en": "cocoa production in Côte d'Ivoire, 2000 to 2024 (FAOSTAT)" } },
     { "value": "−9 %", "label": { "fr": "production quand la saison sèche reçoit < 75 mm", "en": "production when the dry season gets < 75 mm" } },
     { "value": "×5", "label": { "fr": "prix unitaire à l'export", "en": "export unit price" } },
     { "value": "25 × 40", "label": { "fr": "années × variables", "en": "years × variables" } }

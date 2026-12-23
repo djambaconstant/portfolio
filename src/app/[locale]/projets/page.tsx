@@ -36,8 +36,8 @@ export default async function ProjectsPage({ params }: P) {
 
   return (
     <>
-      <PageHeader eyebrow={fr ? "Projets data science et Power BI" : "Data science and Power BI projects"} title={fr ? "Des analyses qui mènent à des décisions" : "Analyses that lead to decisions"}
-        intro={fr ? "Filtrez par domaine ou par outil. Chaque étude de cas suit le même gabarit : contexte, données, méthode, résultat, démo, améliorations." : "Filter by domain or tool. Each case study follows the same template: context, data, method, result, demo, improvements."} />
+      <PageHeader eyebrow={fr ? "Projets data science et Power BI" : "Data science and Power BI projects"} title={fr ? "Études de cas" : "Case studies"}
+        intro={fr ? "Filtrez par domaine ou par outil. Chaque étude présente le contexte, les données, la méthode, le résultat et les améliorations possibles." : "Filter by domain or tool. Each study presents the context, data, method, result and possible improvements."} />
       <section className="container-page mt-10">
         <Suspense fallback={<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{items.map((i) => <div key={i.slug} className="grid">{i.card}</div>)}</div>}>
           <ProjectGallery items={items} domains={usedDomains} tools={usedTools} labels={labels} />

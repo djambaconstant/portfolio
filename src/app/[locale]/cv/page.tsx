@@ -45,7 +45,7 @@ export default async function CvPage({ params }: P) {
             <h2 className="eyebrow mt-2">{cv.labels.experience}</h2>
             {cv.experience.map((e) => (
               <section key={e.title} className="mt-3">
-                <h3 className="font-semibold">{e.title} — {e.org}</h3>
+                <h3 className="font-semibold">{e.title} · {e.org}</h3>
                 <p className="text-sm text-muted">{e.period}</p>
                 <ul className="mt-1 list-disc pl-5 text-sm">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
               </section>
@@ -60,14 +60,14 @@ export default async function CvPage({ params }: P) {
             ))}
             <h2 className="eyebrow mt-8">{cv.labels.education}</h2>
             {cv.education.map((e) => (
-              <p key={e.title} className="mt-2 text-sm"><span className="font-semibold">{e.title}</span> — {e.org} <span className="text-muted">({e.period})</span></p>
+              <p key={e.title} className="mt-2 text-sm"><span className="font-semibold">{e.title}</span> · {e.org} <span className="text-muted">({e.period})</span></p>
             ))}
           </div>
           <div>
             <h2 className="eyebrow mt-2">{cv.labels.skills}</h2>
             {cv.skills.map((g) => <p key={g.group} className="mt-2 text-sm"><span className="font-semibold">{g.group} :</span> {g.items}</p>)}
             <h2 className="eyebrow mt-8">{cv.labels.certifications}</h2>
-            <ul className="mt-2 grid gap-1.5 text-sm">{cv.certifications.map((c) => <li key={c.title}>{c.title} <span className="text-muted">— {c.org}, {c.period}</span></li>)}</ul>
+            <ul className="mt-2 grid gap-1.5 text-sm">{cv.certifications.map((c) => <li key={c.title}>{c.title} <span className="text-muted">({c.org}, {c.period})</span></li>)}</ul>
             <h2 className="eyebrow mt-8">{cv.labels.languages}</h2>
             <p className="mt-2 text-sm">{cv.languages}</p>
             <h2 className="eyebrow mt-8">{cv.labels.soft}</h2>
