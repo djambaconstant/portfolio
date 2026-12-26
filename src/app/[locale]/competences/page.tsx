@@ -27,7 +27,7 @@ export default async function SkillsPage({ params }: P) {
     <>
       <PageHeader eyebrow={fr ? "Compétences data science et IA" : "Data science and AI skills"} title={fr ? "Compétences et projets associés" : "Skills and related projects"}
         intro={fr ? "Cliquez sur une compétence pour voir les projets qui l'utilisent. La mention « notions » indique un niveau de base." : "Click a skill to see the projects that use it. The label \"basic\" marks an entry level."} />
-      <div className="container-page mt-12 grid gap-8">
+      <div className="band band-page grid gap-8">
         {skillGroups.map((g) => (
           <section key={g.name.fr} aria-labelledby={`g-${g.name.en}`}>
             <h2 id={`g-${g.name.en}`} className="mb-4 text-xl font-semibold">{g.name[locale]}</h2>

@@ -28,7 +28,7 @@ export default async function AiPage({ params }: P) {
       <PageHeader eyebrow={fr ? "Consultant IA à Abidjan" : "AI consultant in Abidjan"} title={fr ? "Intégrer l'IA dans votre entreprise" : "Bringing AI into your company"}
         intro={fr ? "Pour les directions, DSI et PME qui veulent utiliser l'IA et garder la maîtrise de leurs données." : "For leadership teams, IT departments and SMEs who want to use AI and stay in control of their data."} />
 
-      <section className="container-page mt-12">
+      <section className="band band-page">
         <div className="card flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <div>
             <h2 className="text-xl font-semibold">{fr ? "Réservez un diagnostic IA" : "Book an AI assessment"}</h2>
@@ -41,7 +41,7 @@ export default async function AiPage({ params }: P) {
         </div>
       </section>
 
-      <section className="container-page mt-16">
+      <section className="band band-page">
         <SectionTitle eyebrow={fr ? "Méthode" : "Method"} title={fr ? "Un accompagnement en 5 étapes" : "A 5-step engagement"} />
         <ol className="grid gap-4 md:grid-cols-5">
           {aiSteps.map((s, i) => (
@@ -54,7 +54,7 @@ export default async function AiPage({ params }: P) {
         </ol>
       </section>
 
-      <section className="container-page mt-16">
+      <section className="band band-page">
         <SectionTitle eyebrow={fr ? "Cas d'usage" : "Use cases"} title={fr ? "Quatre usages possibles" : "Four possible uses"}
           intro={fr ? "Exemples à adapter à vos outils et à valider avec vos équipes." : "Examples to adapt to your tools and validate with your teams."} />
         <ul className="grid border-b border-line sm:grid-cols-2 sm:gap-x-12">
@@ -66,7 +66,7 @@ export default async function AiPage({ params }: P) {
         </ul>
       </section>
 
-      <section className="container-page mt-16 grid gap-6 md:grid-cols-2">
+      <section className="band band-page grid gap-6 md:grid-cols-2">
         <div className="card p-6">
           <h2 className="text-lg font-semibold">{fr ? "Sécurité et confiance" : "Security and trust"}</h2>
           <ul className="mt-3 grid gap-2 text-sm text-muted">

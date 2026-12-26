@@ -9,7 +9,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const u = getUi(locale);
   const nav: RouteKey[] = ["projects", "services", "ai", "journey", "skills", "about", "cv", "contact"];
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
+    <footer className="border-t border-line">
       <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-3">
         <div>
           <p className="font-semibold">{siteConfig.name}</p>

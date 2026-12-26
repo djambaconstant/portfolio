@@ -20,7 +20,7 @@ const workSans = Work_Sans({ subsets: ["latin"], weight: ["400", "500"], variabl
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f3ec" }, { media: "(prefers-color-scheme: dark)", color: "#0b1020" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#e9eff6" }, { media: "(prefers-color-scheme: dark)", color: "#0b1020" }],
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

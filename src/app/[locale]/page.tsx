@@ -39,7 +39,7 @@ export default async function Home({ params }: P) {
 
   return (
     <>
-      <section className="border-b border-line">
+      <section className="band">
         <div className="container-page grid items-center gap-10 py-10 md:grid-cols-[1.4fr_1fr] md:gap-16 md:py-24">
           <div>
             <div className="mb-5 h-[3px] w-12 bg-ochre" aria-hidden="true" />
@@ -63,7 +63,7 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
-      <section className="container-page mt-14" aria-label={fr ? "Chiffres clés" : "Key figures"}>
+      <section className="band band-page" aria-label={fr ? "Chiffres clés" : "Key figures"}>
         <ul className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
           {stats.map((s) => (
             <li key={s.label} className="border-t border-line pt-4">
@@ -74,7 +74,7 @@ export default async function Home({ params }: P) {
         </ul>
       </section>
 
-      <section className="container-page mt-24">
+      <section className="band band-page">
         <SectionTitle eyebrow={fr ? "Ce que je fais" : "What I do"} title={fr ? "Data, IA, web et automatisation" : "Data, AI, web and automation"} />
         <ul className="border-b border-line">
           {pillars.map((p) => (
@@ -90,7 +90,7 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
-      <section className="container-page mt-24">
+      <section className="band band-page">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle eyebrow={fr ? "Études de cas" : "Case studies"} title={fr ? "Projets phares" : "Featured projects"} intro={fr ? "Chaque projet : la question métier, les données, la méthode, le résultat chiffré et le code." : "Each project: the business question, data, method, measured result and code."} />
           <Link href={href(locale, "projects")} className="btn btn-ghost mb-8">{u.allProjects} <Icon name="arrow" /></Link>
@@ -102,7 +102,7 @@ export default async function Home({ params }: P) {
 
       {/* Publiés uniquement avec accord écrit. */}
       {testimonials.length > 0 && (
-        <section className="container-page mt-24">
+        <section className="band band-page">
           <SectionTitle eyebrow={fr ? "Témoignages" : "Testimonials"} title={fr ? "Ils m'ont fait confiance" : "They trusted me"} />
           <div className="grid gap-5 md:grid-cols-3">
             {testimonials.map((t) => (

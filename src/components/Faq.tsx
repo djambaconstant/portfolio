@@ -11,7 +11,7 @@ export function Faq({ items, locale }: { items: FaqItem[]; locale: Locale }) {
     mainEntity: items.map((i) => ({ "@type": "Question", name: i.q[locale], acceptedAnswer: { "@type": "Answer", text: i.a[locale] } })),
   };
   return (
-    <section className="container-page mt-16">
+    <section className="band band-page">
       <JsonLd data={jsonLd} />
       <SectionTitle eyebrow="FAQ" title={fr ? "Questions fréquentes" : "Frequently asked questions"} />
       <div className="grid gap-3">

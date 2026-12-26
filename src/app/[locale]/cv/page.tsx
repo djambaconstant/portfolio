@@ -23,7 +23,7 @@ export default async function CvPage({ params }: P) {
   const cv = await buildCv(locale);
   const fr = locale === "fr";
   return (
-    <div className="container-page mt-10">
+    <div className="container-page py-10 md:py-14">
       <div className="no-print mb-6 flex flex-wrap gap-3">
         <a href={`/api/cv?lang=${locale}`} className="btn btn-primary" data-umami-event={`cv-download-${locale}`}><Icon name="download" /> {u.downloadCv}</a>
         <a href={`/api/cv?lang=${fr ? "en" : "fr"}`} className="btn btn-ghost" data-umami-event={`cv-download-${fr ? "en" : "fr"}`}><Icon name="download" /> {fr ? "English resume (PDF)" : "CV en français (PDF)"}</a>

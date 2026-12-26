@@ -27,7 +27,7 @@ export default async function ContactPage({ params }: P) {
     <>
       <PageHeader eyebrow={fr ? "Contacter un Data Scientist à Abidjan" : "Contact a Data Scientist in Abidjan"} title={fr ? "Parlons de votre besoin" : "Let's talk about your needs"}
         intro={fr ? "Choisissez votre motif : le formulaire s'adapte. Réponse sous 24 h ouvrées." : "Pick your reason: the form adapts. Reply within one business day."} />
-      <div className="container-page mt-10 grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="band band-page grid gap-8 lg:grid-cols-[1fr_20rem]">
         <Suspense fallback={null}><ContactForm locale={locale} /></Suspense>
         <aside className="grid content-start gap-4">
           <div className="card p-5">

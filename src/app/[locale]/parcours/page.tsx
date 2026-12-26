@@ -50,7 +50,7 @@ export default async function JourneyPage({ params }: P) {
     <>
       <PageHeader eyebrow={fr ? "Parcours : expérience, formation, certifications" : "Experience, education, certifications"} title={fr ? "Entrepreneur et étudiant en data science" : "Entrepreneur and data science student"}
         intro={fr ? "Mon activité avec Djamba Group, ma formation en data science et les certifications obtenues depuis octobre 2025." : "My work with Djamba Group, my data science studies and the certifications earned since October 2025."} />
-      <div className="container-page mt-12 grid gap-12 lg:grid-cols-2">
+      <div className="band band-page grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="xp">
           <h2 id="xp" className="mb-6 text-2xl font-semibold">{fr ? "Expérience" : "Experience"}</h2>
           <Timeline items={experience} locale={locale} />

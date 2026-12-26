@@ -40,7 +40,7 @@ export default async function ServicesPage({ params }: P) {
       <PageHeader eyebrow={fr ? "Services data, IA et web de Djamba Group" : "Data, AI and web services by Djamba Group"} title={fr ? "Services et livrables" : "Services and deliverables"}
         intro={fr ? "Djamba Group est l'agence data & web que j'ai fondée à Abidjan en 2025. Chaque mission démarre par un échange gratuit pour cadrer votre besoin et vous remettre un devis précis." : "Djamba Group is the data & web agency I founded in Abidjan in 2025. Every engagement starts with a free call to scope your need and send you a precise quote."} />
 
-      <section className="container-page mt-12 grid gap-6 md:grid-cols-2">
+      <section className="band band-page grid gap-6 md:grid-cols-2">
         {services.map((s) => {
           const proofs = projects.filter((p) => p.tools.some((t) => s.skills.includes(t)) && !p.inProgress);
           const msg = fr ? `Bonjour Constant, je souhaite un devis pour : ${s.name.fr}.` : `Hello Constant, I'd like a quote for: ${s.name.en}.`;
@@ -70,7 +70,7 @@ export default async function ServicesPage({ params }: P) {
         })}
       </section>
 
-      <section className="container-page mt-16">
+      <section className="band band-page">
         <h2 className="text-2xl font-semibold">{fr ? "Comment se déroule une mission" : "How an engagement works"}</h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-4">
           {(fr

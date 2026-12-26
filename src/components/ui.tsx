@@ -9,7 +9,7 @@ import { Icon, WhatsAppIcon } from "./Icon";
 
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: string }) {
   return (
-    <div className="border-b border-line">
+    <div className="band">
       <div className="container-page py-14 md:py-20">
         <h1 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
           {eyebrow && <><span className="eyebrow mb-2 block">{eyebrow}</span>{" "}</>}
@@ -82,7 +82,7 @@ function ProjectPlaceholder({ p, locale }: { p: Project; locale: Locale }) {
 export function ContactCta({ locale, title, text }: { locale: Locale; title: string; text: string }) {
   const u = getUi(locale);
   return (
-    <section className="container-page mt-20" aria-labelledby="cta-title">
+    <section className="band band-page" aria-labelledby="cta-title">
       <div className="border-t-[3px] border-ochre bg-night px-6 py-14 text-cream md:px-12 dark:bg-surface-2">
         <div className="max-w-2xl">
           <h2 id="cta-title" className="!text-cream text-2xl md:text-3xl">{title}</h2>

@@ -84,7 +84,7 @@ export default async function CaseStudy({ params }: P) {
   return (
     <article>
       <JsonLd data={jsonLd} />
-      <header className="border-b border-line">
+      <header className="band">
         <div className="container-page py-12 md:py-16">
           <nav aria-label={fr ? "Fil d'Ariane" : "Breadcrumb"} className="text-sm text-muted">
             <Link href={href(locale, "projects")} className="hover:text-brand">{u.nav.projects}</Link> <span aria-hidden="true">/</span> {domains[p.domain][locale]}
@@ -100,7 +100,7 @@ export default async function CaseStudy({ params }: P) {
         </div>
       </header>
 
-      <div className="container-page mt-10 grid gap-10 lg:grid-cols-[1fr_18rem]">
+      <div className="band band-page grid gap-10 lg:grid-cols-[1fr_18rem]">
         <div className="min-w-0">
           {p.cover && (
             <Image src={p.cover} alt={p.coverAlt[locale]} width={1600} height={900} sizes="(min-width: 1024px) 760px, 100vw" className="mb-10 w-full rounded-2xl border border-line" />

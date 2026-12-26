@@ -22,7 +22,7 @@ export default async function LegalPage({ params }: P) {
   return (
     <>
       <PageHeader title={fr ? "Mentions légales et confidentialité" : "Legal notice and privacy"} />
-      <div className="container-page mt-10 max-w-3xl leading-relaxed text-muted [&_strong]:text-ink">
+      <div className="container-page py-10 md:py-14 max-w-3xl leading-relaxed text-muted [&_strong]:text-ink">
         {fr ? (
           <>
             <h2 className={h2 + " text-ink"}>Éditeur du site</h2>
